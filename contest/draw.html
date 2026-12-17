@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>سحب كل اثنين أمنية | عيادات أرتيم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1E4A7A;--silver:#C9CED6;--light:#F5F7FA;--soft:#DDE3EA;--mid:#8B95A7;--dark:#4B5563}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--light);color:var(--dark)}
+  header{background:var(--navy);color:#fff;text-align:center;padding:28px 20px}
+  header .brand{font-size:14px;opacity:.85;font-weight:700}
+  header h1{margin:6px 0 0;font-size:28px}
+  main{max-width:760px;margin:24px auto;padding:0 16px}
+  .card{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:22px;margin-bottom:16px}
+  label{font-weight:500;color:var(--navy);font-size:14px;display:block;margin-bottom:6px}
+  input,select{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--soft);border-radius:10px;width:100%}
+  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+  .row>div{flex:1;min-width:180px}
+  button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--navy);color:#fff}
+  button.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .stat{flex:1;min-width:140px;background:var(--light);border-radius:12px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:26px;color:var(--navy)}
+  .stat span{font-size:13px;color:var(--mid)}
+  .opt{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+  .opt input{width:18px;height:18px;accent-color:var(--navy)}
+  .stage{text-align:center;padding:36px 16px;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .roll{font-size:40px;font-weight:700;color:var(--navy);min-height:60px}
+  .sub{color:var(--mid);font-size:16px;margin-top:6px;min-height:24px}
+  .winner .roll{font-size:46px}
+  .badge{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:4px 14px;font-size:14px;margin-bottom:14px}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .err{color:#B42318;font-size:14px;margin-top:10px}
+  .ok{color:#1E7A4A;font-size:14px;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px;border-bottom:1px solid var(--soft);text-align:right}
+  th{color:var(--navy);font-weight:500}
+  .bar{height:8px;background:var(--navy);border-radius:4px}
+  .muted{color:var(--mid);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ARTEM CLINIC · عيادات أرتيم</div>
+  <h1>سحب «كل اثنين أمنية»</h1>
+</header>
+
+<main>
+  <div class="card" id="login">
+    <div class="row">
+      <div><label for="key">كلمة سر الإدارة</label><input id="key" type="password" autocomplete="current-password"></div>
+      <button id="loadBtn">تحميل المشاركات</button>
+    </div>
+    <div class="err" id="loginErr"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card">
+      <div class="row">
+        <div><label for="draw">سحب يوم الاثنين</label><select id="draw"></select></div>
+        <button class="ghost" id="refresh">تحديث</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="sCount">0</b><span>مشاركة في هذا السحب</span></div>
+        <div class="stat"><b id="sEligible">0</b><span>مؤهَّل للسحب</span></div>
+        <div class="stat"><b id="sTotal">0</b><span>إجمالي المسجّلين</span></div>
+      </div>
+      <div class="opt"><input type="checkbox" id="excludePast" checked><label for="excludePast" style="margin:0;font-weight:400;color:inherit">استبعاد من فاز في سحوبات سابقة</label></div>
+      <div class="muted" id="already"></div>
+    </div>
+
+    <div class="card stage" id="stage">
+      <div id="winBadge"></div>
+      <div class="roll" id="roll">جاهز للسحب</div>
+      <div class="sub" id="sub"></div>
+      <div class="actions">
+        <button id="drawBtn">ابدأ السحب</button>
+        <button class="ghost" id="saveBtn" hidden>اعتماد الفائز</button>
+        <button class="ghost" id="showPhone" hidden>إظهار الجوال</button>
+      </div>
+      <div id="saveMsg"></div>
+    </div>
+
+    <div class="card">
+      <label>أكثر الأمنيات طلباً في هذا السحب</label>
+      <table><tbody id="wishes"></tbody></table>
+    </div>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { key: '', entries: [], winners: [], today: '', pool: [], winner: null };
+
+  $('key').value = sessionStorage.getItem('artemDrawKey') || '';
+
+  function mask(p) { return p.slice(0, 3) + '•••••' + p.slice(-2); }
+  function fmtDate(iso) {
+    try { return new Date(iso + 'T12:00:00').toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return iso; }
+  }
+  // سحب اليوم إن كان اليوم اثنين، وإلا الاثنين القادم
+  function currentDrawKey(today) {
+    var d = new Date(today + 'T12:00:00Z'), dow = d.getUTCDay(); // 1 = الاثنين
+    d.setUTCDate(d.getUTCDate() + ((1 - dow + 7) % 7));
+    return d.toISOString().slice(0, 10);
+  }
+  function randomInt(n) {
+    var a = new Uint32Array(1), lim = Math.floor(0x100000000 / n) * n;
+    do { crypto.getRandomValues(a); } while (a[0] >= lim);
+    return a[0] % n;
+  }
+
+  function load() {
+    var key = $('key').value.trim();
+    $('loginErr').textContent = '';
+    if (!key) { $('loginErr').textContent = 'أدخل كلمة السر.'; return; }
+    $('loadBtn').disabled = true; $('refresh').disabled = true;
+    fetch(window.CONTEST_API + '?action=entries&key=' + encodeURIComponent(key))
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) { $('loginErr').textContent = res.error === 'unauthorized' ? 'كلمة السر غير صحيحة.' : 'تعذّر التحميل.'; $('login').hidden = false; $('app').hidden = true; return; }
+        state.key = key; sessionStorage.setItem('artemDrawKey', key);
+        state.entries = res.entries; state.winners = res.winners; state.today = res.today;
+        $('login').hidden = true; $('app').hidden = false;
+        fillDraws(); render();
+      })
+      .catch(function () { $('loginErr').textContent = 'تعذّر الاتصال بالخادم. تحقق من الرابط في config.js'; })
+      .then(function () { $('loadBtn').disabled = false; $('refresh').disabled = false; });
+  }
+
+  function fillDraws() {
+    var sel = $('draw'), prev = sel.value, keys = {};
+    state.entries.forEach(function (e) { keys[e.draw] = 1; });
+    var cur = currentDrawKey(state.today); keys[cur] = 1;
+    sel.innerHTML = '';
+    Object.keys(keys).sort().reverse().forEach(function (k) {
+      sel.add(new Option(fmtDate(k) + (k === cur ? ' (الحالي)' : ''), k));
+    });
+    sel.value = prev && keys[prev] ? prev : cur;
+  }
+
+  function render() {
+    var draw = $('draw').value;
+    var inDraw = state.entries.filter(function (e) { return e.draw === draw; });
+    var pastWinners = {};
+    state.winners.forEach(function (w) { if (w.draw !== draw) pastWinners[w.phone] = 1; });
+    state.pool = $('excludePast').checked ? inDraw.filter(function (e) { return !pastWinners[e.phone]; }) : inDraw;
+
+    var phones = {}; state.entries.forEach(function (e) { phones[e.phone] = 1; });
+    $('sCount').textContent = inDraw.length;
+    $('sEligible').textContent = state.pool.length;
+    $('sTotal').textContent = Object.keys(phones).length;
+
+    var done = state.winners.filter(function (w) { return w.draw === draw; });
+    $('already').textContent = done.length ? 'تم اعتماد فائز لهذا السحب: ' + done.map(function (w) { return w.name + ' (' + mask(w.phone) + ')'; }).join('، ') : '';
+
+    var counts = {};
+    inDraw.forEach(function (e) { counts[e.wish] = (counts[e.wish] || 0) + 1; });
+    var tb = $('wishes'); tb.innerHTML = '';
+    var list = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var max = list.length ? counts[list[0]] : 1;
+    if (!list.length) { var tr0 = tb.insertRow(); tr0.insertCell().textContent = 'لا توجد مشاركات بعد.'; }
+    list.forEach(function (w) {
+      var tr = tb.insertRow();
+      tr.insertCell().textContent = w;
+      var c = tr.insertCell(); c.style.width = '45%';
+      var bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (counts[w] / max * 100) + '%'; c.appendChild(bar);
+      tr.insertCell().textContent = counts[w];
+    });
+    $('drawBtn').disabled = !state.pool.length;
+  }
+
+  function resetStage() {
+    state.winner = null;
+    $('stage').classList.remove('winner'); $('winBadge').innerHTML = '';
+    $('roll').textContent = 'جاهز للسحب'; $('sub').textContent = '';
+    $('saveBtn').hidden = true; $('showPhone').hidden = true; $('saveMsg').innerHTML = '';
+  }
+
+  function runDraw() {
+    if (!state.pool.length) return;
+    resetStage();
+    $('drawBtn').disabled = true;
+    var pool = state.pool, t0 = performance.now(), dur = 4000;
+    var pick = pool[randomInt(pool.length)];
+    (function tick() {
+      var el = performance.now() - t0;
+      if (el < dur) {
+        var r = pool[Math.floor(Math.random() * pool.length)];
+        $('roll').textContent = r.name; $('sub').textContent = r.city;
+        setTimeout(tick, 50 + 250 * Math.pow(el / dur, 3));
+        return;
+      }
+      state.winner = pick;
+      $('stage').classList.add('winner');
+      var b = document.createElement('span'); b.className = 'badge'; b.textContent = 'الفائز بأمنية هذا الأسبوع'; $('winBadge').appendChild(b);
+      $('roll').textContent = pick.name;
+      $('sub').textContent = pick.city + ' · ' + mask(pick.phone) + ' · أمنيته: ' + pick.wish;
+      $('saveBtn').hidden = false; $('showPhone').hidden = false; $('showPhone').textContent = 'إظهار الجوال';
+      $('drawBtn').disabled = false; $('drawBtn').textContent = 'إعادة السحب';
+    })();
+  }
+
+  function saveWinner() {
+    var w = state.winner; if (!w) return;
+    $('saveBtn').disabled = true;
+    fetch(window.CONTEST_API, {
+      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'winner', key: state.key, draw: $('draw').value, winner: w })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      var m = document.createElement('div');
+      m.className = res.ok ? 'ok' : 'err';
+      m.textContent = res.ok ? 'تم اعتماد الفائز وحفظه في ورقة «الفائزون».' : 'تعذّر الحفظ.';
+      $('saveMsg').innerHTML = ''; $('saveMsg').appendChild(m);
+      if (res.ok) { $('saveBtn').hidden = true; state.winners.push({ draw: $('draw').value, name: w.name, city: w.city, phone: w.phone, wish: w.wish }); render(); }
+    }).catch(function () { $('saveMsg').textContent = 'تعذّر الاتصال.'; })
+      .then(function () { $('saveBtn').disabled = false; });
+  }
+
+  $('loadBtn').addEventListener('click', load);
+  $('key').addEventListener('keydown', function (e) { if (e.key === 'Enter') load(); });
+  $('refresh').addEventListener('click', load);
+  $('draw').addEventListener('change', function () { resetStage(); $('drawBtn').textContent = 'ابدأ السحب'; render(); });
+  $('excludePast').addEventListener('change', render);
+  $('drawBtn').addEventListener('click', runDraw);
+  $('saveBtn').addEventListener('click', saveWinner);
+  $('showPhone').addEventListener('click', function () {
+    var w = state.winner; if (!w) return;
+    var shown = $('showPhone').textContent === 'إخفاء الجوال';
+    $('sub').textContent = w.city + ' · ' + (shown ? mask(w.phone) : w.phone) + ' · أمنيته: ' + w.wish;
+    $('showPhone').textContent = shown ? 'إظهار الجوال' : 'إخفاء الجوال';
+  });
+})();
+</script>
+</body>
+</html>
