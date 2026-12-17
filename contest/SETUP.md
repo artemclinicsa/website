@@ -1,4 +1,4 @@
-# مسابقة «كل اثنين أمنية» — طريقة التشغيل
+# مسابقة «اثنين أرتيم» — طريقة التشغيل
 
 ## الملفات
 | الملف | الوظيفة |
@@ -9,7 +9,7 @@
 | `apps-script.gs` | الكود الذي يحفظ البيانات في Google Sheet |
 
 ## التشغيل (مرة واحدة، حوالي 5 دقائق)
-1. افتح [sheets.new](https://sheets.new) وسمّ الملف مثلاً: «مسابقة كل اثنين أمنية».
+1. افتح [sheets.new](https://sheets.new) وسمّ الملف مثلاً: «مسابقة اثنين أرتيم».
 2. من القائمة: **Extensions ← Apps Script**، احذف الكود الموجود والصق محتوى `apps-script.gs` كاملاً، ثم احفظ.
 3. من الشريط الجانبي: **Project Settings ← Script Properties ← Add script property**
    - Property: `ADMIN_KEY`
