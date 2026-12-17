@@ -1,0 +1,126 @@
+/**
+ * مسابقة "كل اثنين أمنية" — عيادات أرتيم
+ * Google Apps Script backend: يحفظ المشاركات في Google Sheet ويخدم صفحة السحب.
+ *
+ * التركيب (مرة واحدة):
+ * 1) أنشئ Google Sheet جديد ← Extensions ← Apps Script ← الصق هذا الملف كاملاً.
+ * 2) Project Settings ← Script Properties ← أضف خاصية:  ADMIN_KEY = كلمة سر قوية لصفحة السحب.
+ * 3) Deploy ← New deployment ← Web app:
+ *      Execute as: Me   |   Who has access: Anyone
+ * 4) انسخ رابط الـ Web app (ينتهي بـ /exec) وضعه في contest/config.js
+ */
+
+var TZ = 'Asia/Riyadh';
+var ENTRIES = 'المشاركات';
+var WINNERS = 'الفائزون';
+
+function adminKey_() {
+  return PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || '';
+}
+
+function sheet_(name, header) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(header);
+    sh.setFrozenRows(1);
+    sh.getRange('A:Z').setNumberFormat('@'); // نص، حتى لا يحذف الصفر من رقم الجوال
+  }
+  return sh;
+}
+function entriesSheet_() {
+  return sheet_(ENTRIES, ['وقت التسجيل', 'سحب يوم الاثنين', 'الاسم', 'المدينة', 'الجوال', 'الأمنية', 'موافقة التواصل']);
+}
+function winnersSheet_() {
+  return sheet_(WINNERS, ['وقت الاعتماد', 'سحب يوم الاثنين', 'الاسم', 'المدينة', 'الجوال', 'الأمنية']);
+}
+
+/** المشاركة تدخل سحب يوم الاثنين القادم (مشاركات يوم الاثنين تذهب للاثنين الذي يليه). */
+function drawKey_(d) {
+  var dow = Number(Utilities.formatDate(d, TZ, 'u')); // 1 = الاثنين ... 7 = الأحد
+  var next = new Date(d.getTime() + (8 - dow) * 86400000);
+  return Utilities.formatDate(next, TZ, 'yyyy-MM-dd');
+}
+
+function normPhone_(p) {
+  p = String(p || '')
+    .replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); })
+    .replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); })
+    .replace(/\D/g, '');
+  if (p.indexOf('00966') === 0) p = p.slice(5);
+  else if (p.indexOf('966') === 0) p = p.slice(3);
+  if (p.length === 9 && p.charAt(0) === '5') p = '0' + p;
+  return /^05\d{8}$/.test(p) ? p : '';
+}
+
+function clean_(s, max) {
+  // يمنع حقن الصيغ في الشيت ويقص الطول
+  s = String(s || '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function rows_(sh) {
+  var v = sh.getDataRange().getValues();
+  v.shift();
+  return v;
+}
+
+function doPost(e) {
+  var body;
+  try { body = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad_request' }); }
+
+  if (body.action === 'winner') return saveWinner_(body);
+
+  var name = clean_(body.name, 80);
+  var city = clean_(body.city, 60);
+  var wish = clean_(body.wish, 120);
+  var phone = normPhone_(body.phone);
+  if (body.website) return json_({ ok: true }); // حقل فخ للبوتات
+  if (name.length < 2 || !city || !wish) return json_({ ok: false, error: 'missing' });
+  if (!phone) return json_({ ok: false, error: 'phone' });
+  if (body.consent !== true) return json_({ ok: false, error: 'consent' });
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var now = new Date();
+    var key = drawKey_(now);
+    var sh = entriesSheet_();
+    var dup = rows_(sh).some(function (r) { return String(r[1]) === key && String(r[4]) === phone; });
+    if (dup) return json_({ ok: false, error: 'duplicate', draw: key });
+    sh.appendRow([Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'), key, name, city, phone, wish, 'نعم']);
+    return json_({ ok: true, draw: key });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function saveWinner_(b) {
+  if (!adminKey_() || b.key !== adminKey_()) return json_({ ok: false, error: 'unauthorized' });
+  var w = b.winner || {};
+  winnersSheet_().appendRow([
+    Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'),
+    clean_(b.draw, 10), clean_(w.name, 80), clean_(w.city, 60), normPhone_(w.phone), clean_(w.wish, 120)
+  ]);
+  return json_({ ok: true });
+}
+
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.action !== 'entries') return json_({ ok: true, service: 'artem-wish-contest' });
+  if (!adminKey_() || p.key !== adminKey_()) return json_({ ok: false, error: 'unauthorized' });
+
+  var entries = rows_(entriesSheet_()).map(function (r) {
+    return { time: String(r[0]), draw: String(r[1]), name: String(r[2]), city: String(r[3]), phone: String(r[4]), wish: String(r[5]) };
+  });
+  var winners = rows_(winnersSheet_()).map(function (r) {
+    return { time: String(r[0]), draw: String(r[1]), name: String(r[2]), city: String(r[3]), phone: String(r[4]), wish: String(r[5]) };
+  });
+  return json_({ ok: true, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), entries: entries, winners: winners });
+}

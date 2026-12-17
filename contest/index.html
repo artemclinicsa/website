@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5M9DXN77');</script>
+<!-- End Google Tag Manager -->
+<title>كل اثنين أمنية | عيادات أرتيم</title>
+<meta name="description" content="سجّل أمنيتك من خدمات عيادات أرتيم وادخل السحب كل يوم اثنين.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#1E4A7A;--silver:#C9CED6;--light:#F5F7FA;--soft:#DDE3EA;--mid:#8B95A7;--dark:#4B5563}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--light);color:var(--dark);line-height:1.6}
+  header{background:var(--navy);color:#fff;text-align:center;padding:40px 20px 72px}
+  .brand{font-weight:700;letter-spacing:.5px;font-size:15px;opacity:.85}
+  h1{margin:10px 0 6px;font-size:32px;font-weight:700}
+  header p{margin:0;font-size:17px;opacity:.9}
+  main{max-width:520px;margin:-48px auto 40px;padding:0 16px}
+  .card{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:28px 24px;box-shadow:0 6px 24px rgba(30,74,122,.08)}
+  .steps{display:flex;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+  .steps li{flex:1;background:var(--light);border-radius:10px;padding:10px 8px;text-align:center;font-size:13px;font-weight:500;color:var(--navy)}
+  label{display:block;font-weight:500;color:var(--navy);margin:16px 0 6px;font-size:15px}
+  input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--soft);border-radius:10px;background:#fff;color:var(--dark)}
+  input:focus,select:focus{outline:none;border-color:var(--navy)}
+  input[type=tel]{direction:ltr;text-align:right}
+  .hint{font-size:13px;color:var(--mid);margin-top:4px}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px}
+  .check input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--navy)}
+  .check label{margin:0;font-weight:400;color:var(--dark);font-size:14px}
+  button{width:100%;margin-top:22px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:14px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .err{color:#B42318;font-size:14px;margin-top:12px;min-height:1em}
+  .hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+  .done{text-align:center;padding:12px 0}
+  .done svg{width:64px;height:64px}
+  .done h2{color:var(--navy);margin:10px 0 6px}
+  .terms{font-size:13px;color:var(--mid);margin-top:24px}
+  .terms h3{font-size:14px;color:var(--dark);margin:0 0 6px}
+  .terms ul{margin:0;padding-inline-start:18px}
+  footer{text-align:center;font-size:13px;color:var(--mid);padding:0 16px 32px}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5M9DXN77" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header>
+  <div class="brand">ARTEM CLINIC · عيادات أرتيم</div>
+  <h1>كل اثنين أمنية</h1>
+  <p>اختر أمنيتك من خدماتنا وادخل السحب الأسبوعي</p>
+</header>
+
+<main>
+  <div class="card">
+    <form id="f" novalidate>
+      <ol class="steps"><li>١. سجّل بياناتك</li><li>٢. اختر أمنيتك</li><li>٣. انتظر سحب الاثنين</li></ol>
+
+      <label for="name">الاسم</label>
+      <input id="name" name="name" autocomplete="name" maxlength="80" required>
+
+      <label for="city">المدينة</label>
+      <select id="city" name="city" required><option value="">اختر مدينتك</option></select>
+      <input id="cityOther" maxlength="60" placeholder="اكتب اسم مدينتك" style="display:none;margin-top:8px">
+
+      <label for="phone">رقم الجوال</label>
+      <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="20" required>
+      <div class="hint">سنتواصل مع الفائز على هذا الرقم</div>
+
+      <label for="wish">أمنيتك من خدمات أرتيم</label>
+      <select id="wish" name="wish" required><option value="">اختر أمنيتك</option></select>
+
+      <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="check">
+        <input type="checkbox" id="consent" required>
+        <label for="consent">أوافق على حفظ بياناتي وتواصل عيادات أرتيم معي بخصوص المسابقة وعروضها.</label>
+      </div>
+
+      <button id="btn" type="submit">سجّل أمنيتي</button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+
+    <div class="done" id="done" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1E4A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+      <h2>تم تسجيل أمنيتك</h2>
+      <p id="doneMsg"></p>
+    </div>
+
+    <div class="terms">
+      <h3>الشروط</h3>
+      <ul>
+        <li>السحب كل يوم اثنين على مشاركات الأسبوع السابق.</li>
+        <li>مشاركة واحدة لكل رقم جوال في كل سحب.</li>
+        <li>يُتواصل مع الفائز على رقم الجوال المسجَّل.</li>
+        <li>تقديم الخدمة بعد تقييم الطبيب المختص وحسب ملاءمتها للحالة الصحية.</li>
+        <li>الجائزة غير قابلة للاستبدال نقداً أو التحويل لشخص آخر.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>عيادات أرتيم · أسنان · جلدية · تجميل</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var city = $('city'), wish = $('wish'), cityOther = $('cityOther');
+
+  (window.CONTEST_CITIES || []).forEach(function (c) { city.add(new Option(c, c)); });
+  (window.CONTEST_WISHES || []).forEach(function (g) {
+    var og = document.createElement('optgroup'); og.label = g.group;
+    g.items.forEach(function (s) { og.appendChild(new Option(s, s)); });
+    wish.appendChild(og);
+  });
+  city.addEventListener('change', function () {
+    cityOther.style.display = city.value === 'أخرى' ? 'block' : 'none';
+  });
+
+  function normPhone(p) {
+    p = String(p || '').replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); })
+      .replace(/[۰-۹]/g, function (c) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c); }).replace(/\D/g, '');
+    if (p.indexOf('00966') === 0) p = p.slice(5); else if (p.indexOf('966') === 0) p = p.slice(3);
+    if (p.length === 9 && p[0] === '5') p = '0' + p;
+    return /^05\d{8}$/.test(p) ? p : '';
+  }
+  function fmtDate(iso) {
+    try { return new Date(iso + 'T12:00:00').toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long' }); }
+    catch (e) { return iso; }
+  }
+  var MSG = {
+    missing: 'فضلاً أكمل جميع الحقول.',
+    phone: 'رقم الجوال غير صحيح، اكتبه بصيغة 05XXXXXXXX.',
+    consent: 'فضلاً وافق على حفظ البيانات للمشاركة.',
+    duplicate: 'هذا الرقم مسجَّل مسبقاً في سحب هذا الأسبوع. نراك في السحب القادم!'
+  };
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('err'); err.textContent = '';
+    var data = {
+      name: $('name').value.trim(),
+      city: city.value === 'أخرى' ? cityOther.value.trim() : city.value,
+      phone: normPhone($('phone').value),
+      wish: wish.value,
+      consent: $('consent').checked,
+      website: $('website').value
+    };
+    if (data.name.length < 2 || !data.city || !data.wish) { err.textContent = MSG.missing; return; }
+    if (!data.phone) { err.textContent = MSG.phone; return; }
+    if (!data.consent) { err.textContent = MSG.consent; return; }
+
+    var btn = $('btn'); btn.disabled = true; btn.textContent = 'جاري التسجيل...';
+    fetch(window.CONTEST_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res.ok) { err.textContent = MSG[res.error] || 'تعذّر التسجيل، حاول مرة أخرى.'; return; }
+        $('f').hidden = true; $('done').hidden = false;
+        $('doneMsg').textContent = 'بالتوفيق يا ' + data.name + '! موعد السحب: ' + fmtDate(res.draw) + '.';
+        (window.dataLayer = window.dataLayer || []).push({ event: 'contest_entry', wish: data.wish, city: data.city });
+      })
+      .catch(function () { err.textContent = 'تعذّر الاتصال، تأكد من الإنترنت وحاول مرة أخرى.'; })
+      .then(function () { btn.disabled = false; btn.textContent = 'سجّل أمنيتي'; });
+  });
+})();
+</script>
+</body>
+</html>
