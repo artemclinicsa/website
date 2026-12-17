@@ -71,6 +71,18 @@ function rows_(sh) {
   return v;
 }
 
+// نكتب القيم كنص ثابت (الصفر في الجوال يبقى، والتاريخ لا يتحوّل)
+function txt_(v) { return "'" + v; }
+
+// نقرأ الصف بشكل موحّد حتى لو حوّل Google Sheets القيم لتاريخ أو رقم
+function cell_(v, fmt) { return v instanceof Date ? Utilities.formatDate(v, TZ, fmt) : String(v); }
+function row_(r) {
+  return {
+    time: cell_(r[0], 'yyyy-MM-dd HH:mm:ss'), draw: cell_(r[1], 'yyyy-MM-dd'),
+    name: String(r[2]), city: String(r[3]), phone: normPhone_(r[4]) || String(r[4]), wish: String(r[5])
+  };
+}
+
 function doPost(e) {
   var body;
   try { body = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad_request' }); }
@@ -92,9 +104,9 @@ function doPost(e) {
     var now = new Date();
     var key = drawKey_(now);
     var sh = entriesSheet_();
-    var dup = rows_(sh).some(function (r) { return String(r[1]) === key && String(r[4]) === phone; });
+    var dup = rows_(sh).map(row_).some(function (x) { return x.draw === key && x.phone === phone; });
     if (dup) return json_({ ok: false, error: 'duplicate', draw: key });
-    sh.appendRow([Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss'), key, name, city, phone, wish, 'نعم']);
+    sh.appendRow([txt_(Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm:ss')), txt_(key), name, city, txt_(phone), wish, 'نعم']);
     return json_({ ok: true, draw: key });
   } finally {
     lock.releaseLock();
@@ -105,8 +117,8 @@ function saveWinner_(b) {
   if (!adminKey_() || b.key !== adminKey_()) return json_({ ok: false, error: 'unauthorized' });
   var w = b.winner || {};
   winnersSheet_().appendRow([
-    Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss'),
-    clean_(b.draw, 10), clean_(w.name, 80), clean_(w.city, 60), normPhone_(w.phone), clean_(w.wish, 120)
+    txt_(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss')),
+    txt_(clean_(b.draw, 10)), clean_(w.name, 80), clean_(w.city, 60), txt_(normPhone_(w.phone)), clean_(w.wish, 120)
   ]);
   return json_({ ok: true });
 }
@@ -116,11 +128,7 @@ function doGet(e) {
   if (p.action !== 'entries') return json_({ ok: true, service: 'artem-wish-contest' });
   if (!adminKey_() || p.key !== adminKey_()) return json_({ ok: false, error: 'unauthorized' });
 
-  var entries = rows_(entriesSheet_()).map(function (r) {
-    return { time: String(r[0]), draw: String(r[1]), name: String(r[2]), city: String(r[3]), phone: String(r[4]), wish: String(r[5]) };
-  });
-  var winners = rows_(winnersSheet_()).map(function (r) {
-    return { time: String(r[0]), draw: String(r[1]), name: String(r[2]), city: String(r[3]), phone: String(r[4]), wish: String(r[5]) };
-  });
+  var entries = rows_(entriesSheet_()).map(row_);
+  var winners = rows_(winnersSheet_()).map(row_);
   return json_({ ok: true, today: Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd'), entries: entries, winners: winners });
 }
