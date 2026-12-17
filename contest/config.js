@@ -1,5 +1,5 @@
 // ضع هنا رابط الـ Web app من Google Apps Script (ينتهي بـ /exec)
-window.CONTEST_API = 'PASTE_APPS_SCRIPT_URL_HERE';
+window.CONTEST_API = 'https://script.google.com/macros/s/AKfycbyiFLeceWXgShL68QcWLjcYXlWZSkhfMZqzXD0kCIcCubraOsBmxpUopOsFME3WRynE/exec';
 
 // قائمة الأمنيات (خدمات أرتيم) — عدّلها بحرية
 window.CONTEST_WISHES = [
