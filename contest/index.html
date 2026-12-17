@@ -46,16 +46,38 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .terms h3{font-size:14px;color:var(--dark);margin:0 0 6px}
   .terms ul{margin:0;padding-inline-start:18px}
   footer{text-align:center;font-size:13px;color:var(--mid);padding:0 16px 32px;line-height:1.9}
-  footer a{color:var(--navy);font-weight:600;text-decoration:none}
+  .logo{display:block;height:44px;width:auto;margin:0 auto 6px}
+  .count{display:flex;justify-content:center;gap:8px;margin-top:18px;direction:rtl}
+  .count div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:10px;min-width:58px;padding:6px 4px}
+  .count b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+  .count span{font-size:11px;opacity:.85}
+  .countLbl{font-size:13px;opacity:.85;margin-top:16px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;display:flex;align-items:center;gap:6px;width:auto;margin:0;padding:8px 12px;border:1.5px solid var(--soft);border-radius:999px;background:#fff;color:var(--navy);font-size:14px;font-weight:500}
+  .tab svg,.opt svg{width:18px;height:18px;flex:none}
+  .tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  .opt{position:relative;display:flex;align-items:center;gap:8px;width:auto;margin:0;padding:12px 10px;border:1.5px solid var(--soft);border-radius:12px;background:#fff;color:var(--dark);font-size:14px;font-weight:500;text-align:start;line-height:1.4;min-height:56px}
+  .opt[aria-checked=true]{border-color:var(--navy);background:var(--light);color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+  .picked{font-size:13px;color:var(--navy);margin-top:8px;min-height:1.2em;font-weight:500}
+  .contact{display:flex;justify-content:center;gap:10px;margin:0 0 14px}
+  .contact a{display:flex;align-items:center;gap:6px;padding:9px 16px;border:1.5px solid var(--soft);border-radius:999px;background:#fff;color:var(--navy);font-weight:600;text-decoration:none;font-size:14px}
+  .contact svg{width:18px;height:18px}
 </style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5M9DXN77" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header>
-  <div class="brand">ARTEM CLINIC · عيادات أرتيم</div>
+  <img class="logo" src="artem-logo-reversed-navy.png" alt="عيادات أرتيم" onerror="this.remove();document.getElementById('brandTxt').hidden=false">
+  <div class="brand" id="brandTxt" hidden>ARTEM CLINIC · عيادات أرتيم</div>
   <h1>كل اثنين أمنية</h1>
   <p>اختر أمنيتك من خدماتنا وادخل السحب الأسبوعي</p>
+  <div class="countLbl">باقي على سحب الاثنين</div>
+  <div class="count" id="count" aria-live="off">
+    <div><b id="cd">–</b><span>يوم</span></div><div><b id="ch">–</b><span>ساعة</span></div><div><b id="cm">–</b><span>دقيقة</span></div><div><b id="cs">–</b><span>ثانية</span></div>
+  </div>
 </header>
 
 <main>
@@ -74,8 +96,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="20" required>
       <div class="hint">سنتواصل مع الفائز على هذا الرقم</div>
 
-      <label for="wish">أمنيتك من خدمات أرتيم</label>
-      <select id="wish" name="wish" required><option value="">اختر أمنيتك</option></select>
+      <label id="wishLbl">أمنيتك من خدمات أرتيم</label>
+      <div class="tabs" id="tabs" role="tablist" aria-labelledby="wishLbl"></div>
+      <div class="opts" id="opts" role="radiogroup" aria-labelledby="wishLbl"></div>
+      <div class="picked" id="picked"></div>
+      <input type="hidden" id="wish" name="wish">
 
       <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -107,7 +132,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </main>
 
-<footer>عيادات أرتيم · أسنان · جلدية · تجميل<br>للتواصل: <a href="tel:920012479" dir="ltr">920012479</a></footer>
+<footer>
+  <div class="contact">
+    <a href="tel:920012479"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span dir="ltr">920012479</span></a>
+    <a href="https://instagram.com/artemclinic" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span dir="ltr">@artemclinic</span></a>
+  </div>
+  عيادات أرتيم · أسنان · جلدية · تجميل
+</footer>
 
 <script src="config.js"></script>
 <script>
@@ -116,11 +147,53 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   var city = $('city'), wish = $('wish'), cityOther = $('cityOther');
 
   (window.CONTEST_CITIES || []).forEach(function (c) { city.add(new Option(c, c)); });
-  (window.CONTEST_WISHES || []).forEach(function (g) {
-    var og = document.createElement('optgroup'); og.label = g.group;
-    g.items.forEach(function (s) { og.appendChild(new Option(s, s)); });
-    wish.appendChild(og);
+  var ICON = {
+    'التجميل': '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    'النضارة': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    'تنظيف البشرة': '<path d="M12 2.7l5.7 5.6a8 8 0 1 1-11.4 0z"/>',
+    'الجلدية': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    'الليزر والتشقير': '<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+    'الأسنان': '<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 6.5 3 6.5s2-4 4-4 2 4 4 4 2.5-3.5 3-6.5c.5-2.5 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>'
+  };
+  function svg(g) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[g] || ICON['التجميل']) + '</svg>'; }
+  var groups = window.CONTEST_WISHES || [], tabs = $('tabs'), opts = $('opts');
+  function showGroup(i) {
+    [].forEach.call(tabs.children, function (t, j) { t.setAttribute('aria-selected', i === j); });
+    opts.innerHTML = '';
+    groups[i].items.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', wish.value === s);
+      b.innerHTML = svg(groups[i].group); b.appendChild(document.createTextNode(s));
+      b.addEventListener('click', function () {
+        wish.value = s; $('picked').textContent = 'أمنيتك: ' + s;
+        [].forEach.call(opts.children, function (o) { o.setAttribute('aria-checked', o === b); });
+      });
+      opts.appendChild(b);
+    });
+  }
+  groups.forEach(function (g, i) {
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'tab'; t.setAttribute('role', 'tab');
+    t.innerHTML = svg(g.group); t.appendChild(document.createTextNode(g.group));
+    t.addEventListener('click', function () { showGroup(i); });
+    tabs.appendChild(t);
   });
+  if (groups.length) showGroup(0);
+
+  // عداد تنازلي حتى منتصف ليل الاثنين القادم (توقيت الرياض) = إغلاق مشاركات السحب
+  function nextDraw() {
+    var r = new Date(Date.now() + 3 * 3600000);           // الرياض UTC+3
+    var dow = r.getUTCDay() || 7;                          // 1 = الاثنين … 7 = الأحد
+    return Date.UTC(r.getUTCFullYear(), r.getUTCMonth(), r.getUTCDate() + (8 - dow)) - 3 * 3600000;
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function tick() {
+    var s = Math.max(0, Math.floor((nextDraw() - Date.now()) / 1000));
+    $('cd').textContent = Math.floor(s / 86400); $('ch').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('cm').textContent = pad(Math.floor(s % 3600 / 60)); $('cs').textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
   city.addEventListener('change', function () {
     cityOther.style.display = city.value === 'أخرى' ? 'block' : 'none';
   });
@@ -138,6 +211,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   var MSG = {
     missing: 'فضلاً أكمل جميع الحقول.',
+    wish: 'فضلاً اختر أمنيتك من القائمة.',
     phone: 'رقم الجوال غير صحيح، اكتبه بصيغة 05XXXXXXXX.',
     consent: 'فضلاً وافق على حفظ البيانات للمشاركة.',
     duplicate: 'هذا الرقم مسجَّل مسبقاً في سحب هذا الأسبوع. نراك في السحب القادم!'
@@ -154,7 +228,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       consent: $('consent').checked,
       website: $('website').value
     };
-    if (data.name.length < 2 || !data.city || !data.wish) { err.textContent = MSG.missing; return; }
+    if (data.name.length < 2 || !data.city) { err.textContent = MSG.missing; return; }
+    if (!data.wish) { err.textContent = MSG.wish; return; }
     if (!data.phone) { err.textContent = MSG.phone; return; }
     if (!data.consent) { err.textContent = MSG.consent; return; }
 
