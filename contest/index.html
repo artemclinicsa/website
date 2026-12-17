@@ -37,6 +37,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .check label{margin:0;font-weight:400;color:var(--dark);font-size:14px}
   button{width:100%;margin-top:22px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:14px;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
   button:disabled{opacity:.6;cursor:wait}
+  .note{font-size:12px;color:var(--mid);text-align:center;margin-top:8px}
   .err{color:#B42318;font-size:14px;margin-top:12px;min-height:1em}
   .hp{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
   .done{text-align:center;padding:12px 0}
@@ -89,13 +90,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <main>
   <div class="card">
     <form id="f" novalidate>
-      <ol class="steps"><li>١. سجّل بياناتك</li><li>٢. اختر أمنيتك</li><li>٣. انتظر سحب الاثنين</li></ol>
+      <ol class="steps"><li>١. سجّل بياناتك</li><li>٢. اختر أمنيتك</li><li>٣. انتظر السحب</li></ol>
 
       <label for="name">الاسم</label>
       <input id="name" name="name" autocomplete="name" maxlength="80" required>
 
-      <label for="city">المدينة</label>
-      <select id="city" name="city" required><option value="">اختر مدينتك</option></select>
+      <label for="city">المحافظة</label>
+      <select id="city" name="city" required><option value="">اختر محافظتك</option></select>
       <input id="cityOther" maxlength="60" placeholder="اكتب اسم مدينتك" style="display:none;margin-top:8px">
 
       <label for="phone">رقم الجوال</label>
@@ -110,12 +111,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <input class="hp" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-      <div class="check">
-        <input type="checkbox" id="consent" required>
-        <label for="consent">أوافق على حفظ بياناتي وتواصل عيادات أرتيم معي بخصوص المسابقة وعروضها.</label>
-      </div>
 
       <button id="btn" type="submit">سجّل أمنيتي</button>
+      <div class="note">بالتسجيل، توافق على تواصل عيادات أرتيم معك بخصوص المسابقة.</div>
       <div class="err" id="err" role="alert"></div>
     </form>
 
@@ -128,8 +126,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="terms">
       <h3>الشروط</h3>
       <ul>
-        <li>السحب كل يوم اثنين على مشاركات الأسبوع السابق.</li>
-        <li>مشاركة واحدة لكل رقم جوال في كل سحب.</li>
+        <li>السحب كل يوم اثنين.</li>
         <li>يُتواصل مع الفائز على رقم الجوال المسجَّل.</li>
         <li>تقديم الخدمة بعد تقييم الطبيب المختص وحسب ملاءمتها للحالة الصحية.</li>
         <li>الجائزة غير قابلة للاستبدال نقداً أو التحويل لشخص آخر.</li>
@@ -228,13 +225,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       city: city.value === 'أخرى' ? cityOther.value.trim() : city.value,
       phone: normPhone($('phone').value),
       wish: wish.value,
-      consent: $('consent').checked,
+      consent: true,
       website: $('website').value
     };
     if (data.name.length < 2 || !data.city) { err.textContent = MSG.missing; return; }
     if (!data.wish) { err.textContent = MSG.wish; return; }
     if (!data.phone) { err.textContent = MSG.phone; return; }
-    if (!data.consent) { err.textContent = MSG.consent; return; }
 
     var btn = $('btn'); btn.disabled = true; btn.textContent = 'جاري التسجيل...';
     fetch(window.CONTEST_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
