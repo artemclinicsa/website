@@ -14,6 +14,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="description" content="احجز موعدك في عيادات أرتيم للأسنان والجلدية والتجميل. اكتب رقمك واسمك واختر الخدمة، ويصل طلبك إلى واتساب العيادة.">
 <meta property="og:title" content="عيادات أرتيم | أسنان وجلدية وتجميل">
 <meta property="og:description" content="احجز موعدك في عيادات أرتيم للأسنان والجلدية والتجميل.">
+<meta property="og:image" content="https://artemclinicsa.github.io/website/assets/clinic-poster.jpg">
 <meta name="theme-color" content="#1E4A7A">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +25,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:#fff;color:var(--dark);font:17px/1.75 Inter,"IBM Plex Sans Arabic",sans-serif}
-.w{max-width:1120px;margin:auto;padding:0 24px}
-a{color:var(--navy)}h1,h2,h3{color:var(--navy);line-height:1.35;margin:0;text-wrap:balance}h2{font-size:32px}p{margin:0}
+.w{max-width:1200px;margin:auto;padding:0 24px}
+a{color:var(--navy)}h1,h2,h3{color:var(--navy);line-height:1.35;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3.2vw,40px)}img{max-width:100%}p{margin:0}
 :focus-visible{outline:3px solid var(--mid);outline-offset:3px;border-radius:4px}
-.btn,button.send{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;border:1.5px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-.btn.o{background:#fff;color:var(--navy)}
+.btn,button.send{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;border:1.5px solid var(--navy);border-radius:8px;background:var(--navy);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.o{background:#fff;color:var(--navy)}.btn:hover,button.send:hover{background:#163A61}.btn.o:hover{background:var(--light)}
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--soft)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .top img{width:92px;display:block}
@@ -36,32 +37,40 @@ nav{display:flex;align-items:center;gap:4px 24px}
 nav a{padding:10px 0;font-weight:500;text-decoration:none;white-space:nowrap}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
 nav .btn{min-height:44px;padding:6px 20px;color:#fff}
 #menu{display:none;width:48px;height:48px;padding:11px;border:0;background:none;color:var(--navy);cursor:pointer}
-.hero{background:var(--light)}
-.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;padding-top:72px;padding-bottom:72px}
-h1{font-size:clamp(34px,4.6vw,54px);font-weight:700}
-.hero p.lead{font-size:20px;margin:20px 0 28px;max-width:30em}
-.call{display:flex;flex-wrap:wrap;gap:12px}
-form{background:#fff;border:1px solid var(--silver);border-radius:14px;padding:28px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);min-height:min(640px,calc(100vh - 77px))}
+.hero .t{align-self:center;padding:64px 24px 140px;padding-inline-start:max(24px,calc((100vw - 1200px)/2 + 24px));padding-inline-end:56px}
+.hero .pic{position:relative}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pause{position:absolute;top:18px;inset-inline-end:18px;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:#fff;color:var(--navy);cursor:pointer}#pause svg{display:block;width:22px;height:22px}#pause .pl,#pause.off .pa{display:none}#pause.off .pl{display:block}
+h1{font-size:clamp(36px,4.4vw,60px);font-weight:700;line-height:1.25}h1 span{display:block;font-size:.6em;font-weight:500;margin-top:10px}
+.lead{font-size:20px;margin:22px 0 30px;max-width:27em}
+.call{display:flex;flex-wrap:wrap;gap:12px}.btn svg{width:20px;height:20px;flex:none}
+.bookw{position:relative;margin-top:-84px}
+form{background:#fff;border:1px solid var(--soft);border-top:4px solid var(--navy);border-radius:12px;padding:30px 32px;box-shadow:0 18px 44px rgba(30,74,122,.12)}
 form h2{font-size:24px}
-label{display:block;margin-top:16px;font-weight:500;color:var(--navy)}
-input,select{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;font:inherit;color:#374151;background:#fff;border:1.5px solid var(--mid);border-radius:10px}
+.f{display:grid;grid-template-columns:1fr 1fr 1.15fr auto;gap:0 18px;align-items:start}
+label{display:block;margin-top:14px;font-weight:500;color:var(--navy)}
+input,select{display:block;width:100%;height:52px;margin-top:6px;padding:8px 14px;font:inherit;color:#374151;background:#fff;border:1.5px solid var(--mid);border-radius:8px}
 input[type=tel]{direction:ltr;text-align:right}
 [aria-invalid=true]{border-color:#B3261E}.err{color:#B3261E;font-size:15px;margin-top:4px}
-button.send{width:100%;margin-top:22px}.small{font-size:14px;margin-top:12px}
-section{padding:80px 0}
-.deps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:2px solid var(--navy)}
-.dep{padding:28px 28px 8px;border-inline-start:1px solid var(--soft)}.dep:first-child{padding-inline-start:0;border:0}
-.dep h3{font-size:24px;margin-bottom:8px}.dep ul{list-style:none;margin:0;padding:0}
-.dep button{width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid var(--soft);background:none;font:inherit;color:var(--dark);text-align:start;cursor:pointer}
-.dep li:last-child button{border:0}.dep button:hover{color:var(--navy);text-decoration:underline;text-underline-offset:5px}
-.care{margin-top:32px;padding:18px 22px;background:var(--light);border-radius:10px;font-size:15px}
-.rev{background:var(--light)}.rev .w{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.score{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:18px}.score b{font-size:40px;color:var(--navy);line-height:1}
+button.send{height:52px;margin-top:50px}.small{font-size:14px;margin-top:14px}
+section{padding:104px 0}.sub{font-size:19px;margin-top:12px;max-width:36em}
+.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+.dep img{display:block;width:100%;height:auto;aspect-ratio:4/3.6;object-fit:cover;border-radius:12px}
+.dep h3{font-size:26px;margin:22px 0 6px}.dep ul{list-style:none;margin:0;padding:0}
+.dep button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid var(--soft);background:none;font:inherit;color:var(--dark);text-align:start;cursor:pointer}
+.dep button::after{content:"";width:8px;height:8px;margin-inline-end:4px;border:solid var(--mid);border-width:0 0 2px 2px;transform:rotate(45deg)}
+.dep li:last-child button{border:0}.dep button:hover{color:var(--navy)}.dep button:hover::after{border-color:var(--navy)}
+.in{background:var(--light)}.g{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:44px}
+figure{margin:0}figure img{display:block;width:100%;height:440px;object-fit:cover;border-radius:12px}figcaption{margin-top:12px;font-weight:500;color:var(--navy)}
+.care{margin-top:44px;padding-top:22px;border-top:1px solid var(--silver);font-size:15px}
+.rev .w{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.score{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:18px}.score b{font-size:60px;color:var(--navy);line-height:1}
 .list{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
 .r{background:#fff;border:1px solid var(--soft);border-radius:12px;padding:20px}.r header{display:flex;gap:12px;align-items:center;margin-bottom:10px}
 .r img{width:40px;height:40px;border-radius:50%}.r a{font-weight:700;text-decoration:none}.r p{white-space:pre-line;overflow-wrap:anywhere}.meta{font-size:14px}
-.mon .w{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}.mon p{margin-top:10px;max-width:38em}
-footer{background:var(--navy);color:#fff;padding:48px 0 28px}footer a{color:#fff}
+.mon{background:var(--navy);color:#fff;padding:72px 0}.mon h2{color:#fff}.mon .btn{background:#fff;color:var(--navy)}.mon .btn:hover{background:var(--soft)}
+.mon .w{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}.mon p{margin-top:10px;max-width:38em;font-size:19px}
+footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.25);color:#fff;padding:56px 0 28px}footer p{font-size:20px;font-weight:700;margin-bottom:20px}footer a{color:#fff}
 footer .c{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer .c div{display:flex;flex-wrap:wrap;gap:8px 28px}
 footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:underline}
@@ -69,10 +78,12 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
 @media(max-width:900px){
  #menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;padding:8px 24px 20px;background:#fff;border-bottom:1px solid var(--silver)}
  nav.open{display:flex}nav a:not(.btn){border-bottom:1px solid var(--soft)}nav .btn{margin-top:12px}
- .hero .w{grid-template-columns:1fr;gap:36px;padding-top:44px;padding-bottom:52px}.hero p.lead{font-size:18px;margin:14px 0 22px}
- section{padding:56px 0}h2{font-size:27px}.deps{grid-template-columns:1fr}.dep,.dep:first-child{padding:22px 0 6px;border:0;border-bottom:1px solid var(--silver)}
+ .hero{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;aspect-ratio:4/3}.hero .t{padding:32px 24px 36px}.lead{font-size:18px;margin:14px 0 22px}
+ .bookw{margin-top:0}form{padding:24px}.f{grid-template-columns:1fr}button.send{width:100%;margin-top:24px}
+ section{padding:68px 0}.sub{font-size:17px}.deps{grid-template-columns:1fr;gap:44px;margin-top:30px}.dep img{aspect-ratio:3/2}
+ .g{grid-template-columns:1fr;margin-top:30px}figure img{height:auto;aspect-ratio:4/3}.mon{padding:56px 0}
  .rev .w,.mon .w{grid-template-columns:1fr}.mon .btn,.rev .btn{justify-self:start}}
-@media(max-width:480px){.w{padding:0 18px}form{padding:22px 18px}}
+@media(max-width:480px){.w{padding:0 18px}.hero .t{padding-inline:18px}form{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -85,37 +96,52 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
   <a href="#home" aria-label="عيادات أرتيم، الصفحة الرئيسية"><img src="assets/logo.png" alt="عيادات أرتيم" width="92"></a>
   <button id="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <nav id="nav" aria-label="القائمة الرئيسية">
-    <a href="#services">الخدمات</a><a href="#reviews">تقييمات قوقل</a><a href="contest/">اثنين أرتيم</a><a data-cares hidden>حاضنة الأفكار</a><a class="btn" href="#book">احجز موعدك</a>
+    <a href="#services">الخدمات</a><a href="#clinic">العيادة</a><a href="#reviews">تقييمات قوقل</a><a href="contest/">اثنين أرتيم</a><a data-cares hidden>حاضنة الأفكار</a><a class="btn" href="#book">احجز موعدك</a>
   </nav>
 </div></div>
 
 <main>
-<div class="hero" id="home"><div class="w">
-  <div>
-    <h1>عيادات أرتيم للأسنان والجلدية والتجميل</h1>
+<div class="hero" id="home">
+  <div class="t">
+    <h1>عيادات أرتيم <span>للأسنان والجلدية والتجميل</span></h1>
     <p class="lead">اختر الخدمة واترك رقمك، ويصل طلبك إلى واتساب العيادة لتحديد الموعد المناسب لك.</p>
-    <div class="call"><a class="btn o" data-phone>اتصل بنا</a></div>
+    <div class="call"><a class="btn" href="#book">احجز موعدك</a><a class="btn o" data-phone><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-num dir="ltr">اتصل بنا</span></a></div>
   </div>
+  <div class="pic"><video id="tour" muted loop playsinline preload="none" poster="assets/clinic-poster.jpg" aria-label="جولة داخل عيادات أرتيم"><source src="assets/clinic.mp4" type="video/mp4"></video>
+    <button id="pause" class="off" type="button" aria-label="تشغيل الفيديو أو إيقافه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div>
+</div>
+<div class="w bookw">
   <form id="book" novalidate>
     <h2>احجز موعدك</h2>
-    <label for="phone">رقم الجوال</label>
-    <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="20" aria-describedby="e-phone">
-    <div class="err" id="e-phone" role="alert"></div>
-    <label for="name">الاسم</label>
-    <input id="name" autocomplete="name" maxlength="60" aria-describedby="e-name">
-    <div class="err" id="e-name" role="alert"></div>
-    <label for="service">الخدمة</label>
-    <select id="service" aria-describedby="e-service"><option value="">اختر الخدمة</option></select>
-    <div class="err" id="e-service" role="alert"></div>
-    <button class="send" type="submit">أرسل الطلب عبر واتساب</button>
+    <div class="f">
+      <div><label for="phone">رقم الجوال</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="20" aria-describedby="e-phone">
+        <div class="err" id="e-phone" role="alert"></div></div>
+      <div><label for="name">الاسم</label>
+        <input id="name" autocomplete="name" maxlength="60" aria-describedby="e-name">
+        <div class="err" id="e-name" role="alert"></div></div>
+      <div><label for="service">الخدمة</label>
+        <select id="service" aria-describedby="e-service"><option value="">اختر الخدمة</option></select>
+        <div class="err" id="e-service" role="alert"></div></div>
+      <button class="send" type="submit">أرسل عبر واتساب</button>
+    </div>
     <p class="small" id="after" role="status">يفتح واتساب برسالة جاهزة، واضغط إرسال ليصلنا طلبك.</p>
   </form>
-</div></div>
+</div>
 
 <section id="services"><div class="w">
-  <h2>اختر الخدمة التي تحتاجها</h2>
+  <h2>خدماتنا</h2>
+  <p class="sub">اضغط على الخدمة لتنتقل مباشرة إلى الحجز.</p>
   <div class="deps" id="deps"></div>
   <p class="care">يحدد الطبيب الخدمة المناسبة بعد التقييم. لأي إجراء طبي مخاطر ومضاعفات محتملة يوضحها الطبيب قبل البدء، وإهمال المتابعة بعد الإجراء قد يؤثر على سلامتك ونتيجته.</p>
+</div></section>
+
+<section class="in" id="clinic"><div class="w">
+  <h2>العيادة من الداخل</h2>
+  <div class="g">
+    <figure><img src="assets/lobby.jpg" alt="منطقة الاستقبال والانتظار في عيادات أرتيم" width="1300" height="1028" loading="lazy"><figcaption>الاستقبال والانتظار</figcaption></figure>
+    <figure><img src="assets/cafe.jpg" alt="ركن القهوة في عيادات أرتيم" width="1300" height="1027" loading="lazy"><figcaption>ركن القهوة</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="rev" id="reviews"><div class="w">
@@ -131,8 +157,9 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
 </main>
 
 <footer><div class="w">
+  <p>عيادات أرتيم</p>
   <div class="c">
-    <div><a href="#services">الخدمات</a><a href="#reviews">تقييمات قوقل</a><a href="contest/">اثنين أرتيم</a><a data-cares hidden>حاضنة الأفكار</a></div>
+    <div><a href="#services">الخدمات</a><a href="#clinic">العيادة</a><a href="#reviews">تقييمات قوقل</a><a href="contest/">اثنين أرتيم</a><a data-cares hidden>حاضنة الأفكار</a></div>
     <div><a data-phone data-num dir="ltr"></a><a data-wa target="_blank" rel="noopener">واتساب</a><a data-ig target="_blank" rel="noopener" dir="ltr"></a></div>
   </div>
   <div class="copy">جميع حقوق النشر لعيادات أرتيم<small>يستخدم الموقع أدوات قياس من Google وMeta وTikTok لمعرفة أداء الإعلانات، ولا نشارك معها اسمك أو رقمك.</small></div>
@@ -145,10 +172,16 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
   var c = window.ARTEM, $ = function (id) { return document.getElementById(id) }, all = function (s) { return [].slice.call(document.querySelectorAll(s)) };
   function el(t, p, kids) { var n = Object.assign(document.createElement(t), p || {}); (kids || []).forEach(function (k) { n.append(k) }); return n }
 
-  all('[data-phone]').forEach(function (a) { a.href = 'tel:' + c.phone; if (a.hasAttribute('data-num')) a.textContent = c.phone; a.addEventListener('click', function () { artemTrack('Contact', 'phone') }) });
+  all('[data-phone]').forEach(function (a) { a.href = 'tel:' + c.phone; var n = a.hasAttribute('data-num') ? a : a.querySelector('[data-num]'); if (n) n.textContent = c.phone; a.addEventListener('click', function () { artemTrack('Contact', 'phone') }) });
   all('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + c.whatsapp; a.addEventListener('click', function () { artemTrack('Contact', 'whatsapp') }) });
   all('[data-ig]').forEach(function (a) { a.href = 'https://instagram.com/' + c.instagram; a.textContent = '@' + c.instagram });
   if (c.caresUrl) all('[data-cares]').forEach(function (a) { a.href = c.caresUrl; a.hidden = false });
+
+  var tour = $('tour'), pause = $('pause'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection || {}).saveData;
+  ['play', 'pause'].forEach(function (e) { tour.addEventListener(e, function () { pause.classList.toggle('off', tour.paused) }) });
+  function play() { var x = tour.play(); if (x) x.catch(function () {}) }
+  pause.addEventListener('click', function () { tour.paused ? play() : tour.pause() });
+  if (!calm) play();
 
   var menu = $('menu'), nav = $('nav');
   function toggle(o) { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o) }
@@ -164,7 +197,7 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
       ul.append(el('li', {}, [el('button', { type: 'button', textContent: s, title: 'احجز: ' + s, onclick: function () {
         service.value = d.name + ' - ' + s; mark('service', ''); $('book').scrollIntoView({ block: 'center' }); $('phone').focus({ preventScroll: true }) } })]));
     });
-    service.append(g); $('deps').append(el('div', { className: 'dep' }, [el('h3', { textContent: d.name }), ul]));
+    service.append(g); $('deps').append(el('div', { className: 'dep' }, [el('img', { src: d.image, alt: d.imageAlt, loading: 'lazy', width: 800, height: 720 }), el('h3', { textContent: d.name }), ul]));
   });
 
   function normPhone(p) {
