@@ -23,147 +23,141 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <style>
 :root{color-scheme:light;--navy:#1E4A7A;--silver:#C9CED6;--light:#F5F7FA;--soft:#DDE3EA;--mid:#8B95A7;--dark:#4B5563}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--dark);font:17px/1.75 Inter,"IBM Plex Sans Arabic",sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--light)}
+body{margin:0;color:var(--dark);font:17px/1.7 Inter,"IBM Plex Sans Arabic",sans-serif}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--soft)}#bg video{width:100%;height:100%;object-fit:cover;display:block}
+#bg::after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.58)}
 .w{max-width:1200px;margin:auto;padding:0 24px}
-a{color:var(--navy)}h1,h2,h3{color:var(--navy);line-height:1.35;margin:0;text-wrap:balance}h2{font-size:clamp(28px,3.2vw,40px)}img{max-width:100%}p{margin:0}
-:focus-visible{outline:3px solid var(--mid);outline-offset:3px;border-radius:4px}
-.btn,button.send{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 26px;border:1.5px solid var(--navy);border-radius:8px;background:var(--navy);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-.btn.o{background:#fff;color:var(--navy)}.btn:hover,button.send:hover{background:#163A61}.btn.o:hover{background:var(--light)}
-.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--soft)}
-.top .w{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
-.top img{width:92px;display:block}
-nav{display:flex;align-items:center;gap:4px 24px}
-nav a{padding:10px 0;font-weight:500;text-decoration:none;white-space:nowrap}nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
-nav .btn{min-height:44px;padding:6px 20px;color:#fff}
-#menu{display:none;width:48px;height:48px;padding:11px;border:0;background:none;color:var(--navy);cursor:pointer}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);min-height:min(640px,calc(100vh - 77px))}
-.hero .t{align-self:center;padding:64px 24px 140px;padding-inline-start:max(24px,calc((100vw - 1200px)/2 + 24px));padding-inline-end:56px}
-.hero .pic{position:relative}.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#pause{position:absolute;top:18px;inset-inline-end:18px;width:44px;height:44px;padding:11px;border:0;border-radius:50%;background:#fff;color:var(--navy);cursor:pointer}#pause svg{display:block;width:22px;height:22px}#pause .pl,#pause.off .pa{display:none}#pause.off .pl{display:block}
-h1{font-size:clamp(36px,4.4vw,60px);font-weight:700;line-height:1.25}h1 span{display:block;font-size:.6em;font-weight:500;margin-top:10px}
-.lead{font-size:20px;margin:22px 0 30px;max-width:27em}
-.call{display:flex;flex-wrap:wrap;gap:12px}.btn svg{width:20px;height:20px;flex:none}
-.bookw{position:relative;margin-top:-84px}
-form{background:#fff;border:1px solid var(--soft);border-top:4px solid var(--navy);border-radius:12px;padding:30px 32px;box-shadow:0 18px 44px rgba(30,74,122,.12)}
-form h2{font-size:24px}
-.f{display:grid;grid-template-columns:1fr 1fr 1.15fr auto;gap:0 18px;align-items:start}
-label{display:block;margin-top:14px;font-weight:500;color:var(--navy)}
-input,select{display:block;width:100%;height:52px;margin-top:6px;padding:8px 14px;font:inherit;color:#374151;background:#fff;border:1.5px solid var(--mid);border-radius:8px}
-input[type=tel]{direction:ltr;text-align:right}
-[aria-invalid=true]{border-color:#B3261E}.err{color:#B3261E;font-size:15px;margin-top:4px}
-button.send{height:52px;margin-top:50px}.small{font-size:14px;margin-top:14px}
-section{padding:104px 0}.sub{font-size:19px;margin-top:12px;max-width:36em}
-.deps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
-.dep img{display:block;width:100%;height:auto;aspect-ratio:4/3.6;object-fit:cover;border-radius:12px}
-.dep h3{font-size:26px;margin:22px 0 6px}.dep ul{list-style:none;margin:0;padding:0}
-.dep button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:50px;padding:8px 0;border:0;border-bottom:1px solid var(--soft);background:none;font:inherit;color:var(--dark);text-align:start;cursor:pointer}
-.dep button::after{content:"";width:8px;height:8px;margin-inline-end:4px;border:solid var(--mid);border-width:0 0 2px 2px;transform:rotate(45deg)}
-.dep li:last-child button{border:0}.dep button:hover{color:var(--navy)}.dep button:hover::after{border-color:var(--navy)}
-.in{background:var(--light)}.g{display:grid;grid-template-columns:1.15fr 1fr;gap:24px;margin-top:44px}
-figure{margin:0}figure img{display:block;width:100%;height:440px;object-fit:cover;border-radius:12px}figcaption{margin-top:12px;font-weight:500;color:var(--navy)}
-.care{margin-top:44px;padding-top:22px;border-top:1px solid var(--silver);font-size:15px}
-.rev .w{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.score{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:18px}.score b{font-size:60px;color:var(--navy);line-height:1}
-.list{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-.r{background:#fff;border:1px solid var(--soft);border-radius:12px;padding:20px}.r header{display:flex;gap:12px;align-items:center;margin-bottom:10px}
-.r img{width:40px;height:40px;border-radius:50%}.r a{font-weight:700;text-decoration:none}.r p{white-space:pre-line;overflow-wrap:anywhere}.meta{font-size:14px}
-.mon{background:var(--navy);color:#fff;padding:72px 0}.mon h2{color:#fff}.mon .btn{background:#fff;color:var(--navy)}.mon .btn:hover{background:var(--soft)}
-.mon .w{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}.mon p{margin-top:10px;max-width:38em;font-size:19px}
-footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.25);color:#fff;padding:56px 0 28px}footer p{font-size:20px;font-weight:700;margin-bottom:20px}footer a{color:#fff}
-footer .c{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
-footer .c div{display:flex;flex-wrap:wrap;gap:8px 28px}
-footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:underline}
-.copy{margin-top:28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25);text-align:center}.copy small{display:block;font-size:14px;opacity:.85;margin-top:4px}
-@media(max-width:900px){
- #menu{display:block}nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;align-items:stretch;padding:8px 24px 20px;background:#fff;border-bottom:1px solid var(--silver)}
- nav.open{display:flex}nav a:not(.btn){border-bottom:1px solid var(--soft)}nav .btn{margin-top:12px}
- .hero{grid-template-columns:1fr;min-height:0}.hero .pic{order:-1;aspect-ratio:4/3}.hero .t{padding:32px 24px 36px}.lead{font-size:18px;margin:14px 0 22px}
- .bookw{margin-top:0}form{padding:24px}.f{grid-template-columns:1fr}button.send{width:100%;margin-top:24px}
- section{padding:68px 0}.sub{font-size:17px}.deps{grid-template-columns:1fr;gap:44px;margin-top:30px}.dep img{aspect-ratio:3/2}
- .g{grid-template-columns:1fr;margin-top:30px}figure img{height:auto;aspect-ratio:4/3}.mon{padding:56px 0}
- .rev .w,.mon .w{grid-template-columns:1fr}.mon .btn,.rev .btn{justify-self:start}}
-@media(max-width:480px){.w{padding:0 18px}.hero .t{padding-inline:18px}form{padding:22px 18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+a{color:var(--navy)}h1,h2,h3{color:var(--navy);line-height:1.3;margin:0;text-wrap:balance}h2{font-size:clamp(27px,3vw,38px)}p{margin:0}button{font:inherit;cursor:pointer}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 28px;border:1.5px solid var(--navy);border-radius:10px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none}.btn:hover{background:#163A61}
+.o{background:#fff;color:var(--navy)}.o:hover{background:var(--light)}
+.bar{background:var(--navy);color:#fff;font-size:15px}.bar .w{display:flex;justify-content:space-between;gap:24px}.bar div div{display:flex;gap:28px}.bar a{display:flex;align-items:center;gap:8px;min-height:42px;color:#fff;text-decoration:none}.bar a:hover{text-decoration:underline}.bar .i{width:17px;height:17px}
+.top{position:sticky;top:0;z-index:9;background:#fff;box-shadow:0 1px 0 var(--soft)}
+.top>.w{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px;position:relative}.top img{display:block;width:96px;height:auto}
+nav{display:flex;align-items:center;gap:4px}
+nav>a:not(.btn),#mega{display:flex;align-items:center;gap:6px;min-height:46px;padding:8px 15px;border:0;border-radius:8px;background:none;color:var(--navy);font-weight:500;text-decoration:none;white-space:nowrap}
+nav>a:not(.btn):hover,#mega:hover,#mega[aria-expanded=true]{background:var(--light)}#mega .i{width:18px;height:18px;transition:transform .2s}#mega[aria-expanded=true] .i{transform:rotate(180deg)}
+nav .btn{min-height:46px;margin-inline-start:12px;padding:6px 24px}.soon{padding:1px 9px;border-radius:20px;background:var(--soft);color:var(--navy);font-size:13px;font-weight:500}
+#panel{display:none;position:absolute;top:100%;inset-inline:24px;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--soft);border-top:3px solid var(--navy);border-radius:0 0 14px 14px;box-shadow:0 24px 48px rgba(30,74,122,.16);padding:28px 8px}
+#panel.open{display:grid}#panel>div{padding:0 24px}#panel>div+div{border-inline-start:1px solid var(--soft)}
+#panel h3{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:8px}#panel button{display:block;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--dark);text-align:start}#panel button:hover{background:var(--light);color:var(--navy)}
+#menu{display:none;width:48px;height:48px;padding:12px;border:0;background:none;color:var(--navy)}
+.hero{padding:84px 0 76px}.hero h1{font-size:clamp(38px,5.4vw,70px);font-weight:700;line-height:1.2}.hero h1 span{display:block;font-size:.5em;font-weight:500;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.tile{display:flex;align-items:center;gap:18px;min-height:112px;padding:20px 22px;background:#fff;border:1px solid #fff;border-radius:14px;box-shadow:0 8px 26px rgba(30,74,122,.10);text-decoration:none;color:var(--dark)}
+a.tile[href]:hover{border-color:var(--navy)}.tile b{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:19px}.tile span{font-size:15px}
+.tile>.i{width:52px;height:52px;padding:13px;border-radius:12px;background:var(--light);color:var(--navy)}.tile.p{background:var(--navy);border-color:var(--navy);color:#fff}.tile.p b{color:#fff}.tile.p>.i{background:#fff}a.tile.p[href]:hover{background:#163A61}
+section{padding:88px 0;background:#fff}.sub{margin-top:8px;font-size:18px}
+form{margin-top:36px;display:grid;grid-template-columns:1.55fr 1fr;border:1px solid var(--soft);border-radius:16px;overflow:hidden}
+.pick{padding:32px}.who{padding:32px;background:var(--light)}
+fieldset{border:0;margin:0;padding:0}legend,.who h3{padding:0;font-size:20px;font-weight:700;color:var(--navy);line-height:1.4}
+legend{float:right;width:100%}.tabs{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;margin:0 0 24px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;border:1.5px solid var(--silver);border-radius:12px;background:#fff;color:var(--navy);font-weight:700}.tabs .i{width:34px;height:34px;stroke-width:1.6}
+.tabs button:hover{border-color:var(--navy)}.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opts label{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;margin:0;padding:10px 16px;border:1.5px solid var(--soft);border-radius:10px;font-weight:500;color:var(--dark);cursor:pointer}.opts label:hover{border-color:var(--mid)}
+.opts input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--mid);border-radius:50%}.opts input:checked{border:6px solid var(--navy)}.opts label:has(:checked){border-color:var(--navy);background:var(--light);color:var(--navy)}
+.who label{display:block;margin-top:16px;font-weight:500;color:var(--navy)}
+.who input{display:block;width:100%;height:52px;margin-top:6px;padding:8px 14px;font:inherit;color:#374151;background:#fff;border:1.5px solid var(--mid);border-radius:10px}input[type=tel]{direction:ltr;text-align:right}
+[aria-invalid=true]{border-color:#B3261E!important}.err{color:#B3261E;font-size:15px;margin-top:4px}
+.sum{margin-top:20px;padding-top:16px;border-top:1px solid var(--silver)}.sum b{color:var(--navy)}.send{width:100%;margin-top:16px}.small{font-size:14px;margin-top:12px}
+.care{margin-top:24px;font-size:15px}
+.mon{background:none}.mon .w{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}.mon .box{display:contents}.mon p{font-size:19px;max-width:36em;margin-top:8px;color:#374151}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}.score{display:flex;align-items:center;gap:14px;margin:12px 0 24px;font-size:18px}.score b{font-size:58px;color:var(--navy);line-height:1}
+.con{list-style:none;margin:14px 0 0;padding:0}.con a{display:flex;align-items:center;gap:16px;min-height:62px;border-bottom:1px solid var(--soft);text-decoration:none;font-weight:500}.con li:last-child a{border:0}.con a:hover{text-decoration:underline;text-underline-offset:6px}.con span{margin-right:auto;color:var(--dark);font-weight:400}
+.list{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.r{background:var(--light);border-radius:12px;padding:20px}.r header{display:flex;gap:12px;align-items:center;margin-bottom:10px}.r img{width:40px;height:40px;border-radius:50%}.r a{font-weight:700;text-decoration:none}.r p{white-space:pre-line;overflow-wrap:anywhere}.meta{font-size:14px}
+footer{background:var(--navy);color:#fff;padding:40px 0 28px;text-align:center}footer .c{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 30px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.25)}footer a{color:#fff;text-decoration:none;padding:6px 0}footer a:hover{text-decoration:underline}footer small{display:block;font-size:14px;opacity:.85;margin-top:4px}
+.hero{position:relative}#pause{position:absolute;inset-inline-end:24px;top:24px;width:44px;height:44px;padding:9px;border:1px solid var(--silver);border-radius:50%;background:#fff;color:var(--navy)}#pause .pl,#pause.off .pa{display:none}#pause.off .pl{display:block}
+.dock{display:none}
+@media(max-width:1000px){
+ .bar{display:none}#menu{display:block}.top>.w{min-height:68px}.top img{width:82px}
+ nav{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;align-items:stretch;gap:0;max-height:calc(100dvh - 140px);overflow:auto;padding:8px 24px 24px;background:#fff;box-shadow:0 24px 40px rgba(30,74,122,.16)}nav.open{display:flex}
+ nav>a:not(.btn),#mega{min-height:54px;padding:8px 0;border-radius:0;border-bottom:1px solid var(--soft);justify-content:space-between}nav .btn{margin:18px 0 0}
+ #panel{position:static;box-shadow:none;border:0;border-radius:0;padding:12px 0;grid-template-columns:1fr;gap:18px;border-bottom:1px solid var(--soft)}#panel>div{padding:0}#panel>div+div{border:0}
+ form,.two{grid-template-columns:1fr}.two{gap:56px}}
+@media(max-width:700px){
+ footer{padding-bottom:96px!important}.w{padding:0 18px}.hero{padding:44px 0 40px}.tiles{grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+ .tile{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}.tile b{font-size:17px;flex-wrap:wrap;gap:4px 8px}.tile span{font-size:14px;line-height:1.5}.tile>.i{width:46px;height:46px;padding:11px}
+ section{padding:60px 0}.pick,.who{padding:22px 16px}.tabs{gap:8px}.tabs button{padding:14px 4px}.opts{gap:8px}.opts label{padding:8px 10px;gap:9px;font-size:16px;line-height:1.4}
+ .mon .w{grid-template-columns:1fr}.mon .btn{justify-self:start}#pause{inset-inline-end:18px;top:18px}
+ .dock{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--silver);padding-bottom:env(safe-area-inset-bottom)}.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;font-size:13px;font-weight:500;text-decoration:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5M9DXN77" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+<div id="bg" aria-hidden="true"><video id="tour" muted loop playsinline preload="none" poster="assets/clinic-poster.jpg"><source src="assets/clinic.mp4" type="video/mp4"></video></div>
 
+<div class="bar"><div class="w"><div><a data-phone><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg><span data-num dir="ltr"></span></a><a data-wa target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-12.300 7.500L3 21l2-5.700A8.400 8.400 0 1 1 21 11.500z"/></svg>واتساب</a></div><div><a data-ig target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.500 6.500h.01"/></svg><span data-handle dir="ltr"></span></a><a data-map target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>موقعنا</a></div></div></div>
 <div class="top"><div class="w">
-  <a href="#home" aria-label="عيادات أرتيم، الصفحة الرئيسية"><img src="assets/logo.png" alt="عيادات أرتيم" width="92"></a>
-  <button id="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <a href="#home" aria-label="عيادات أرتيم، الصفحة الرئيسية"><img src="assets/logo.png" alt="عيادات أرتيم" width="96" height="74"></a>
+  <button id="menu" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   <nav id="nav" aria-label="القائمة الرئيسية">
-    <a href="#services">الخدمات</a><a href="#clinic">العيادة</a><a href="#reviews">تقييمات قوقل</a><a href="contest/">اثنين أرتيم</a><a data-cares hidden>حاضنة الأفكار</a><a class="btn" href="#book">احجز موعدك</a>
+    <a href="#home">الرئيسية</a>
+    <button id="mega" type="button" aria-expanded="false" aria-controls="panel">الخدمات <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div id="panel"></div>
+    <a href="contest/">اثنين أرتيم</a><a href="#reviews">التقييمات</a><a data-cares>حاضنة الأفكار <span class="soon" data-soon>قريباً</span></a><a href="#contact">تواصل معنا</a>
+    <a class="btn" href="#book">احجز موعدك</a>
   </nav>
 </div></div>
 
 <main>
-<div class="hero" id="home">
-  <div class="t">
-    <h1>عيادات أرتيم <span>للأسنان والجلدية والتجميل</span></h1>
-    <p class="lead">اختر الخدمة واترك رقمك، ويصل طلبك إلى واتساب العيادة لتحديد الموعد المناسب لك.</p>
-    <div class="call"><a class="btn" href="#book">احجز موعدك</a><a class="btn o" data-phone><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span data-num dir="ltr">اتصل بنا</span></a></div>
+<div class="hero" id="home"><button id="pause" class="off" type="button" aria-label="تشغيل خلفية الفيديو أو إيقافها"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button><div class="w">
+  <h1>عيادات أرتيم <span>أسنان، جلدية، تجميل</span></h1>
+  <div class="tiles">
+    <a class="tile p" href="#book"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 15l2 2 4-4"/></svg><div><b>احجز موعدك</b><span>اختر الخدمة واترك رقمك</span></div></a>
+    <a class="tile " href="contest/"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg><div><b>اثنين أرتيم</b><span>السحب الأسبوعي كل يوم اثنين</span></div></a>
+    <a class="tile " data-wa target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-12.300 7.500L3 21l2-5.700A8.400 8.400 0 1 1 21 11.500z"/></svg><div><b>واتساب العيادة</b><span>راسلنا مباشرة</span></div></a>
+    <a class="tile " href="#reviews"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9z"/></svg><div><b>تقييمات قوقل</b><span>تقييم العيادة على الخرائط</span></div></a>
+    <a class="tile " data-phone><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg><div><b>اتصل بنا</b><span><span data-num dir="ltr"></span></span></div></a>
+    <a class="tile " data-cares><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M15 14c.2-1 .7-1.700 1.400-2.500A6 6 0 1 0 6 8c0 1.300.500 2.600 1.500 3.500.800.800 1.300 1.500 1.500 2.500z"/></svg><div><b>حاضنة الأفكار <span class="soon" data-soon>قريباً</span></b><span>منصة أفكار فريق أرتيم</span></div></a>
   </div>
-  <div class="pic"><video id="tour" muted loop playsinline preload="none" poster="assets/clinic-poster.jpg" aria-label="جولة داخل عيادات أرتيم"><source src="assets/clinic.mp4" type="video/mp4"></video>
-    <button id="pause" class="off" type="button" aria-label="تشغيل الفيديو أو إيقافه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="pa" d="M8 5v14M16 5v14"/><path class="pl" d="M7 4l13 8-13 8z"/></svg></button></div>
-</div>
-<div class="w bookw">
-  <form id="book" novalidate>
-    <h2>احجز موعدك</h2>
-    <div class="f">
-      <div><label for="phone">رقم الجوال</label>
-        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="20" aria-describedby="e-phone">
-        <div class="err" id="e-phone" role="alert"></div></div>
-      <div><label for="name">الاسم</label>
-        <input id="name" autocomplete="name" maxlength="60" aria-describedby="e-name">
-        <div class="err" id="e-name" role="alert"></div></div>
-      <div><label for="service">الخدمة</label>
-        <select id="service" aria-describedby="e-service"><option value="">اختر الخدمة</option></select>
-        <div class="err" id="e-service" role="alert"></div></div>
-      <button class="send" type="submit">أرسل عبر واتساب</button>
-    </div>
-    <p class="small" id="after" role="status">يفتح واتساب برسالة جاهزة، واضغط إرسال ليصلنا طلبك.</p>
-  </form>
-</div>
+</div></div>
 
 <section id="services"><div class="w">
-  <h2>خدماتنا</h2>
-  <p class="sub">اضغط على الخدمة لتنتقل مباشرة إلى الحجز.</p>
-  <div class="deps" id="deps"></div>
+  <h2>احجز موعدك</h2><p class="sub">ثلاث معلومات فقط، ويصل طلبك إلى واتساب العيادة.</p>
+  <form id="book" novalidate>
+    <fieldset class="pick" aria-describedby="e-service"><legend>اختر القسم والخدمة</legend>
+      <div class="tabs" id="tabs"></div><div class="opts" id="opts"></div>
+      <div class="err" id="e-service" role="alert"></div>
+    </fieldset>
+    <div class="who"><h3>بياناتك</h3>
+      <label for="phone">رقم الجوال</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05XXXXXXXX" maxlength="20" aria-describedby="e-phone"><div class="err" id="e-phone" role="alert"></div>
+      <label for="name">الاسم</label><input id="name" autocomplete="name" maxlength="60" aria-describedby="e-name"><div class="err" id="e-name" role="alert"></div>
+      <p class="sum" aria-live="polite">الخدمة: <b id="chosen">لم تُحدد بعد</b></p>
+      <button class="btn send" type="submit"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-12.300 7.500L3 21l2-5.700A8.400 8.400 0 1 1 21 11.500z"/></svg>أرسل عبر واتساب</button>
+      <p class="small" id="after" role="status">يفتح واتساب برسالة جاهزة، واضغط إرسال ليصلنا طلبك.</p>
+    </div>
+  </form>
   <p class="care">يحدد الطبيب الخدمة المناسبة بعد التقييم. لأي إجراء طبي مخاطر ومضاعفات محتملة يوضحها الطبيب قبل البدء، وإهمال المتابعة بعد الإجراء قد يؤثر على سلامتك ونتيجته.</p>
-</div></section>
-
-<section class="in" id="clinic"><div class="w">
-  <h2>العيادة من الداخل</h2>
-  <div class="g">
-    <figure><img src="assets/lobby.jpg" alt="منطقة الاستقبال والانتظار في عيادات أرتيم" width="1300" height="1028" loading="lazy"><figcaption>الاستقبال والانتظار</figcaption></figure>
-    <figure><img src="assets/cafe.jpg" alt="ركن القهوة في عيادات أرتيم" width="1300" height="1027" loading="lazy"><figcaption>ركن القهوة</figcaption></figure>
-  </div>
-</div></section>
-
-<section class="rev" id="reviews"><div class="w">
-  <div><h2>تقييم العيادة على خرائط قوقل</h2><div class="score" id="score">اطّلع على صفحة العيادة وتقييماتها وموقعها.</div></div>
-  <a class="btn o" id="gmap" target="_blank" rel="noopener">افتح في خرائط قوقل</a>
-  <div class="list" id="list" hidden></div>
 </div></section>
 
 <section class="mon"><div class="w">
   <div><h2>اثنين أرتيم</h2><p>مسابقة أسبوعية: سجّل بياناتك، اختر أمنيتك من خدمات أرتيم، وادخل السحب كل يوم اثنين.</p></div>
-  <a class="btn" href="contest/">شارك في السحب</a>
+  <a class="btn" href="contest/"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>شارك في السحب</a>
+</div></section>
+
+<section><div class="w two">
+  <div id="reviews"><h2>تقييم العيادة على قوقل</h2><div class="score" id="score">اطّلع على صفحة العيادة وتقييماتها وموقعها.</div><a class="btn o" id="gmap" data-map target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>افتح في خرائط قوقل</a></div>
+  <div id="contact"><h2>تواصل معنا</h2><ul class="con">
+    <li><a data-phone><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>اتصال <span data-num dir="ltr"></span></a></li>
+    <li><a data-wa target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-12.300 7.500L3 21l2-5.700A8.400 8.400 0 1 1 21 11.500z"/></svg>واتساب <span>راسلنا</span></a></li>
+    <li><a data-ig target="_blank" rel="noopener"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.500 6.500h.01"/></svg>انستقرام <span data-handle dir="ltr"></span></a></li>
+  </ul></div>
+  <div class="list" id="list" hidden></div>
 </div></section>
 </main>
 
 <footer><div class="w">
-  <p>عيادات أرتيم</p>
-  <div class="c">
-    <div><a href="#services">الخدمات</a><a href="#clinic">العيادة</a><a href="#reviews">تقييمات قوقل</a><a href="contest/">اثنين أرتيم</a><a data-cares hidden>حاضنة الأفكار</a></div>
-    <div><a data-phone data-num dir="ltr"></a><a data-wa target="_blank" rel="noopener">واتساب</a><a data-ig target="_blank" rel="noopener" dir="ltr"></a></div>
-  </div>
-  <div class="copy">جميع حقوق النشر لعيادات أرتيم<small>يستخدم الموقع أدوات قياس من Google وMeta وTikTok لمعرفة أداء الإعلانات، ولا نشارك معها اسمك أو رقمك.</small></div>
+  <div class="c"><a href="#home">الرئيسية</a><a href="#book">احجز موعدك</a><a href="contest/">اثنين أرتيم</a><a href="#reviews">التقييمات</a><a href="#contact">تواصل معنا</a></div>
+  جميع حقوق النشر لعيادات أرتيم<small>يستخدم الموقع أدوات قياس من Google وMeta وTikTok لمعرفة أداء الإعلانات، ولا نشارك معها اسمك أو رقمك.</small>
 </div></footer>
+
+<div class="dock" role="navigation" aria-label="وصول سريع"><a href="#home"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/></svg>الرئيسية</a><a href="#book"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 15l2 2 4-4"/></svg>احجز</a><a href="contest/"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg>السحب</a><a href="#contact"><svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.100 19.500 19.500 0 0 1-6-6A19.800 19.800 0 0 1 2.100 4.200 2 2 0 0 1 4.100 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>تواصل</a></div>
 
 <script src="site-config.js"></script>
 <script src="track.js"></script>
@@ -171,11 +165,23 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
 (function () {
   var c = window.ARTEM, $ = function (id) { return document.getElementById(id) }, all = function (s) { return [].slice.call(document.querySelectorAll(s)) };
   function el(t, p, kids) { var n = Object.assign(document.createElement(t), p || {}); (kids || []).forEach(function (k) { n.append(k) }); return n }
+  var icons = {
+    'الأسنان': 'M12 5.500C10 3.500 4.500 2.500 4 8c-.3 3.500 1.500 5 2 8 .4 2.500.8 5 2.200 5 2 0 1.300-6 3.800-6s1.800 6 3.800 6c1.400 0 1.800-2.500 2.200-5 .5-3 2.300-4.500 2-8-.5-5.500-6-4.500-8-2.500z',
+    'الجلدية': 'M12 2.500S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.500-7-12.500zM9 15a3 3 0 0 0 3 3',
+    'التجميل': 'M10 4l1.800 5.200L17 11l-5.200 1.800L10 18l-1.800-5.200L3 11l5.200-1.800zM18.500 3v4M16.500 5h4M18.500 16v4M16.500 18h4'
+  };
+  function icon(name) {
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', icons[name] || icons['الجلدية']); s.append(p); return s;
+  }
 
-  all('[data-phone]').forEach(function (a) { a.href = 'tel:' + c.phone; var n = a.hasAttribute('data-num') ? a : a.querySelector('[data-num]'); if (n) n.textContent = c.phone; a.addEventListener('click', function () { artemTrack('Contact', 'phone') }) });
+  all('[data-num]').forEach(function (n) { n.textContent = c.phone });
+  all('[data-handle]').forEach(function (n) { n.textContent = '@' + c.instagram });
+  all('[data-phone]').forEach(function (a) { a.href = 'tel:' + c.phone; a.addEventListener('click', function () { artemTrack('Contact', 'phone') }) });
   all('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + c.whatsapp; a.addEventListener('click', function () { artemTrack('Contact', 'whatsapp') }) });
-  all('[data-ig]').forEach(function (a) { a.href = 'https://instagram.com/' + c.instagram; a.textContent = '@' + c.instagram });
-  if (c.caresUrl) all('[data-cares]').forEach(function (a) { a.href = c.caresUrl; a.hidden = false });
+  all('[data-ig]').forEach(function (a) { a.href = 'https://instagram.com/' + c.instagram });
+  if (c.caresUrl) { all('[data-cares]').forEach(function (a) { a.href = c.caresUrl }); all('[data-soon]').forEach(function (n) { n.remove() }) }
+  else all('[data-cares]').forEach(function (a) { a.setAttribute('aria-disabled', 'true') });
 
   var tour = $('tour'), pause = $('pause'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection || {}).saveData;
   ['play', 'pause'].forEach(function (e) { tour.addEventListener(e, function () { pause.classList.toggle('off', tour.paused) }) });
@@ -183,36 +189,48 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
   pause.addEventListener('click', function () { tour.paused ? play() : tour.pause() });
   if (!calm) play();
 
-  var menu = $('menu'), nav = $('nav');
-  function toggle(o) { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o) }
+  var menu = $('menu'), nav = $('nav'), mega = $('mega'), panel = $('panel');
+  function drop(o) { panel.classList.toggle('open', o); mega.setAttribute('aria-expanded', o) }
+  function toggle(o) { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); if (!o) drop(false) }
   menu.addEventListener('click', function () { toggle(!nav.classList.contains('open')) });
-  nav.addEventListener('click', function (e) { if (e.target.closest('a')) toggle(false) });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus() } });
-
-  var service = $('service');
-  c.services.forEach(function (d) {
-    var g = el('optgroup', { label: d.name }), ul = el('ul');
-    d.items.forEach(function (s) {
-      g.append(new Option(s, d.name + ' - ' + s));
-      ul.append(el('li', {}, [el('button', { type: 'button', textContent: s, title: 'احجز: ' + s, onclick: function () {
-        service.value = d.name + ' - ' + s; mark('service', ''); $('book').scrollIntoView({ block: 'center' }); $('phone').focus({ preventScroll: true }) } })]));
-    });
-    service.append(g); $('deps').append(el('div', { className: 'dep' }, [el('img', { src: d.image, alt: d.imageAlt, loading: 'lazy', width: 800, height: 720 }), el('h3', { textContent: d.name }), ul]));
+  mega.addEventListener('click', function () { drop(!panel.classList.contains('open')) });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a[href]')) toggle(false) });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.top')) toggle(false) });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var back = panel.classList.contains('open') ? mega : nav.classList.contains('open') ? menu : null; if (back) { back === mega ? drop(false) : toggle(false); back.focus() }
   });
+
+  var service = '', dept = c.services[0];
+  function choose(d, s) { service = s ? d.name + ' - ' + s : ''; $('chosen').textContent = service || 'لم تُحدد بعد'; if (s) mark('service', '') }
+  function show(d) {
+    dept = d;
+    [].forEach.call($('tabs').children, function (b) { b.setAttribute('aria-pressed', b.dataset.d === d.name) });
+    $('opts').replaceChildren.apply($('opts'), d.items.map(function (s) {
+      return el('label', {}, [el('input', { type: 'radio', name: 'service', value: s, checked: service === d.name + ' - ' + s, onchange: function () { choose(d, s) } }), s]);
+    }));
+  }
+  c.services.forEach(function (d) {
+    var b = el('button', { type: 'button', onclick: function () { show(d) } }, [icon(d.name), d.name]); b.dataset.d = d.name; $('tabs').append(b);
+    panel.append(el('div', {}, [el('h3', {}, [icon(d.name), d.name])].concat(d.items.map(function (s) {
+      return el('button', { type: 'button', textContent: s, onclick: function () { toggle(false); choose(d, s); show(d); $('services').scrollIntoView(); $('phone').focus({ preventScroll: true }) } });
+    }))));
+  });
+  show(dept);
 
   function normPhone(p) {
     p = p.replace(/[٠-٩]/g, function (x) { return x.charCodeAt(0) - 1632 }).replace(/[۰-۹]/g, function (x) { return x.charCodeAt(0) - 1776 }).replace(/\D/g, '').replace(/^(00)?966/, '');
     if (/^5\d{8}$/.test(p)) p = '0' + p;
     return /^05\d{8}$/.test(p) ? p : '';
   }
-  function mark(id, m) { $(id).setAttribute('aria-invalid', !!m); $('e-' + id).textContent = m; return !m }
-  ['phone', 'name', 'service'].forEach(function (id) { $(id).addEventListener('input', function () { mark(id, '') }) });
+  function mark(id, m) { if (id !== 'service') $(id).setAttribute('aria-invalid', !!m); $('e-' + id).textContent = m; return !m }
+  ['phone', 'name'].forEach(function (id) { $(id).addEventListener('input', function () { mark(id, '') }) });
   $('book').addEventListener('submit', function (e) {
     e.preventDefault();
-    var p = normPhone($('phone').value), n = $('name').value.trim().replace(/\s+/g, ' '), s = service.value;
-    var ok = [mark('phone', p ? '' : 'اكتب رقم الجوال بصيغة 05XXXXXXXX.'), mark('name', n.length > 1 ? '' : 'اكتب اسمك.'), mark('service', s ? '' : 'اختر الخدمة.')];
-    var bad = ok.indexOf(false); if (bad >= 0) return $(['phone', 'name', 'service'][bad]).focus();
-    var text = 'طلب حجز موعد من الموقع\nالرقم: ' + p + '\nالاسم: ' + n + '\nالخدمة: ' + s + (window.artemSource ? '\nالمصدر: ' + window.artemSource : '');
+    var p = normPhone($('phone').value), n = $('name').value.trim().replace(/\s+/g, ' ');
+    var ok = [mark('service', service ? '' : 'اختر الخدمة.'), mark('phone', p ? '' : 'اكتب رقم الجوال بصيغة 05XXXXXXXX.'), mark('name', n.length > 1 ? '' : 'اكتب اسمك.')];
+    var bad = ok.indexOf(false); if (bad >= 0) return [$('opts').querySelector('input'), $('phone'), $('name')][bad].focus();
+    var text = 'طلب حجز موعد من الموقع\nالرقم: ' + p + '\nالاسم: ' + n + '\nالخدمة: ' + service + (window.artemSource ? '\nالمصدر: ' + window.artemSource : '');
     var url = 'https://wa.me/' + c.whatsapp + '?text=' + encodeURIComponent(text);
     artemTrack('Lead', 'booking');
     $('after').replaceChildren('اضغط إرسال في واتساب ليصلنا طلبك. لم يفتح واتساب؟ ', el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'افتحه من هنا' }));
@@ -220,14 +238,15 @@ footer a{text-decoration:none;padding:6px 0}footer a:hover{text-decoration:under
   });
 
   /* تقييمات خرائط قوقل: تُجلب مباشرة من قوقل عند وصول الزائر للقسم، ولا تُخزَّن */
-  var map = $('gmap');
-  map.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('عيادات أرتيم') + (c.placeId ? '&query_place_id=' + c.placeId : '');
+  var mapUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('عيادات أرتيم') + (c.placeId ? '&query_place_id=' + c.placeId : '');
+  function setMap(u) { all('[data-map]').forEach(function (a) { a.href = u }) }
+  setMap(mapUrl);
   function stars(n) { return el('span', { textContent: n.toLocaleString('en', { maximumFractionDigits: 1 }) + ' من 5' }) }
   window.artemReviews = async function () {
     try {
       var lib = await google.maps.importLibrary('places'), place = new lib.Place({ id: c.placeId, requestedLanguage: 'ar' });
       await place.fetchFields({ fields: ['rating', 'userRatingCount', 'googleMapsURI'].concat(c.showReviewText ? ['reviews'] : []) });
-      if (place.googleMapsURI) map.href = place.googleMapsURI;
+      if (place.googleMapsURI) setMap(place.googleMapsURI);
       if (place.rating) $('score').replaceChildren(el('b', { textContent: place.rating.toFixed(1) }), el('span', { textContent: 'من 5، حسب ' + place.userRatingCount + ' تقييم على خرائط قوقل' }));
       (c.showReviewText && place.reviews || []).forEach(function (r) {
         var a = r.authorAttribution || {}, head = el('header');
