@@ -137,10 +137,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <footer>
   <div class="reach"><a href="tel:920012479" dir="ltr">920012479</a><span class="dot">·</span><a href="https://instagram.com/artemclinic" target="_blank" rel="noopener" dir="ltr">@artemclinic</a></div>
-  عيادات أرتيم · أسنان · جلدية · تجميل
+  <a href="../" style="color:var(--navy)">الموقع الرئيسي</a><br>
+  جميع حقوق النشر لعيادات أرتيم
 </footer>
 
 <script src="config.js?v=6"></script>
+<script src="../site-config.js"></script>
+<script src="../track.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -240,6 +243,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         $('f').hidden = true; $('done').hidden = false;
         $('doneMsg').textContent = 'بالتوفيق يا ' + data.name + '! موعد السحب: ' + fmtDate(res.draw) + '.';
         (window.dataLayer = window.dataLayer || []).push({ event: 'contest_entry', wish: data.wish, city: data.city });
+        if (window.artemTrack) window.artemTrack('CompleteRegistration', 'contest');
       })
       .catch(function () { err.textContent = 'تعذّر الاتصال، تأكد من الإنترنت وحاول مرة أخرى.'; })
       .then(function () { btn.disabled = false; btn.textContent = 'سجّل أمنيتي'; });
