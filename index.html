@@ -83,6 +83,7 @@ footer{background:var(--navy);color:#fff;padding:40px 0 28px;text-align:center}f
  .mon .w{grid-template-columns:1fr}.mon .btn{justify-self:start}#reviews{grid-template-columns:1fr}#gmap{grid-area:auto;justify-self:start;margin-top:20px}.con{flex-direction:column;align-items:center;gap:4px}#pause{inset-inline-end:18px;top:76px}
  .dock{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--silver);padding-bottom:env(safe-area-inset-bottom)}.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;font-size:13px;font-weight:500;text-decoration:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:1001px) and (max-width:1200px){nav{gap:0}nav>a:not(.btn),#mega{padding:8px 9px;font-size:16px}nav .btn{margin-inline-start:6px;padding:6px 14px;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -98,7 +99,7 @@ footer{background:var(--navy);color:#fff;padding:40px 0 28px;text-align:center}f
     <a href="#home">الرئيسية</a>
     <button id="mega" type="button" aria-expanded="false" aria-controls="panel">الخدمات <svg class="i " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div id="panel"></div>
-    <a href="contest/">اثنين أرتيم</a><a href="#reviews">التعليقات</a><a data-cares>Artem Cares <span class="soon" data-soon>قريباً</span></a><a href="#contact">تواصل معنا</a>
+    <a href="contest/">اثنين أرتيم</a><a href="#reviews">التعليقات</a><a data-map target="_blank" rel="noopener">موقعنا</a><a data-cares>Artem Cares <span class="soon" data-soon>قريباً</span></a><a href="#contact">تواصل معنا</a>
     <a class="btn" href="#book">احجز موعدك</a>
   </nav>
 </div></div>
