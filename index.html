@@ -262,7 +262,7 @@ footer{background:var(--navy);color:#fff;padding:40px 0 28px;text-align:center}f
     if (!x[0].isIntersecting) return; o.disconnect();
     document.head.append(el('script', { async: true, src: 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(c.mapsKey) + '&loading=async&language=ar&region=SA&callback=artemReviews' }));
   }, { rootMargin: '400px' }).observe($('reviews'));
-  /* التعليقات التي اعتمدتها إدارة التسويق، بدون أسماء أصحابها */
+  /* تعليقات قوقل بدون أسماء أصحابها، عدا ما أخفته الإدارة */
   else if (c.caresUrl && c.showReviewText) new IntersectionObserver(async function (x, o) {
     if (!x[0].isIntersecting) return; o.disconnect();
     try {

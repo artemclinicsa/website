@@ -14,7 +14,7 @@ window.ARTEM = {
   placeId: 'ChIJ6xOpHoPtgRURipvzCPy09Dw',
   showReviewText: true,          // true يعرض نصوص تعليقات المراجعين، false يعرض التقييم العام فقط
 
-  caresUrl: 'https://script.google.com/macros/s/AKfycbynCy87oyUBUgxiBMA7SZjBXvri-aJhu-jwAsXskehKrGxMOrPbSSCkyfpmFnFLT0DRDA/exec', // رابط Artem Cares، ومنه تُقرأ التعليقات المعتمدة
+  caresUrl: 'https://script.google.com/macros/s/AKfycbynCy87oyUBUgxiBMA7SZjBXvri-aJhu-jwAsXskehKrGxMOrPbSSCkyfpmFnFLT0DRDA/exec', // رابط Artem Cares، ومنه تُقرأ تعليقات قوقل
 
   services: [
     { name: 'الأسنان', items: ['تنظيف الأسنان', 'تقويم الأسنان', 'التقويم الشفاف', 'علاج العصب', 'استشارة أسنان'] },
