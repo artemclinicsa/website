@@ -10,10 +10,9 @@ window.ARTEM = {
 
   // تقييمات خرائط قوقل: مفتاح Maps JavaScript API مقيّد بنطاق الموقع + معرّف المكان
   mapLink: 'https://maps.app.goo.gl/3RuqJNzXAnJbV9Js8', // صفحة العيادة على الخرائط
-  mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600!2d44.0183906!3d26.0724671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1581ed831ea913eb%3A0x3cf4b4fc08f39b8a!2s%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A7%D8%B1%D8%AA%D9%8A%D9%85%20%7C%20Artem%20Clinic!5e0!3m2!1sar!2ssa', // بطاقة قوقل الحية: التقييم وعدد التقييمات والموقع، بدون مفتاح
   mapsKey: '',
   placeId: 'ChIJ6xOpHoPtgRURipvzCPy09Dw',
-  showReviewText: false,         // true يعرض نصوص تعليقات المراجعين، false يعرض التقييم العام فقط
+  showReviewText: true,          // true يعرض نصوص تعليقات المراجعين، false يعرض التقييم العام فقط
 
   caresUrl: '',                  // رابط منصة ARTEM Cares بعد نشرها (ينتهي بـ /exec)
 
