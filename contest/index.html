@@ -217,7 +217,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     wish: 'فضلاً اختر أمنيتك من القائمة.',
     phone: 'رقم الجوال غير صحيح، اكتبه بصيغة 05XXXXXXXX.',
     consent: 'فضلاً وافق على حفظ البيانات للمشاركة.',
-    duplicate: 'هذا الرقم مسجَّل مسبقاً في سحب هذا الأسبوع. نراك في السحب القادم!'
+    duplicate: 'هذا الرقم مسجَّل مسبقاً، ويمكنه المشاركة مرة أخرى بعد 7 أيام من آخر تسجيل.'
   };
 
   $('f').addEventListener('submit', function (e) {
@@ -239,7 +239,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     fetch(window.CONTEST_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (!res.ok) { err.textContent = MSG[res.error] || 'تعذّر التسجيل، حاول مرة أخرى.'; return; }
+        if (!res.ok) { err.textContent = res.error === 'duplicate' && res.next ? 'هذا الرقم مسجَّل مسبقاً، ويمكنه المشاركة مرة أخرى يوم ' + fmtDate(res.next) + '.' : MSG[res.error] || 'تعذّر التسجيل، حاول مرة أخرى.'; return; }
         $('f').hidden = true; $('done').hidden = false;
         $('doneMsg').textContent = 'بالتوفيق يا ' + data.name + '! موعد السحب: ' + fmtDate(res.draw) + '.';
         (window.dataLayer = window.dataLayer || []).push({ event: 'contest_entry', wish: data.wish, city: data.city });
