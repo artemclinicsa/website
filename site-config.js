@@ -14,7 +14,7 @@ window.ARTEM = {
   placeId: 'ChIJ6xOpHoPtgRURipvzCPy09Dw',
   showReviewText: true,          // true يعرض نصوص تعليقات المراجعين، false يعرض التقييم العام فقط
 
-  caresUrl: '',                  // رابط منصة ARTEM Cares بعد نشرها (ينتهي بـ /exec)
+  caresUrl: '',                  // رابط منصة Artem Cares بعد نشرها (ينتهي بـ /exec)
 
   services: [
     { name: 'الأسنان', items: ['تنظيف الأسنان', 'تقويم الأسنان', 'التقويم الشفاف', 'علاج العصب', 'استشارة أسنان'] },
