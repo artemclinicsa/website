@@ -6,7 +6,7 @@ window.ARTEM = {
 
   // الحملات: رقم البكسل فقط، واتركه فارغاً لإيقافه
   metaPixel: '444699901522324',
-  tiktokPixel: '',
+  tiktokPixel: 'DCOEUL3C77U2560AQ1H0',
 
   // تقييمات خرائط قوقل: مفتاح Maps JavaScript API مقيّد بنطاق الموقع + معرّف المكان
   mapLink: 'https://maps.app.goo.gl/3RuqJNzXAnJbV9Js8', // صفحة العيادة على الخرائط
