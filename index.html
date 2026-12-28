@@ -318,7 +318,7 @@ footer{background:var(--navy);color:#fff;padding:40px 0 28px;text-align:center}f
     var body = el('div', {}, [el('h3', { textContent: d.name }), el('span', { textContent: d.specialty })]);
     if (d.google) body.append(el('a', { href: d.google, target: '_blank', rel: 'noopener', textContent: 'التقييمات على قوقل' }));
     body.append(el('a', { className: 'btn', href: '#book', textContent: 'احجز مع ' + d.name, onclick: function () { $('doctor').value = d.name; c.services.forEach(function (x) { if (x.name === d.dept) show(x) }) } }));
-    $('docs').append(el('article', { className: 'doc' }, [el('img', { src: d.photo, alt: d.name, loading: 'lazy' }), body]));
+    $('docs').append(el('article', { className: 'doc' }, [el('img', { src: d.photo || 'assets/doctors/' + (d.gender === 'f' ? 'f' : 'm') + '.webp', alt: d.photo ? d.name : '', loading: 'lazy' }), body]));
   });
   $('docField').hidden = !docs.length;
 

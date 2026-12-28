@@ -20,5 +20,6 @@ window.ARTEM = {
   ],
 
   // الأطباء: { name: 'د. ...', specialty: '...', dept: 'الأسنان', photo: 'assets/doctors/x.jpg', google: 'رابط صفحته في قوقل (اختياري)' }
+  // بدون صورة: احذف photo واكتب gender: 'f' للطبيبة أو 'm' للطبيب، فتظهر رسمة طبيب أو طبيبة بالزي الموحد
   doctors: []
 };
