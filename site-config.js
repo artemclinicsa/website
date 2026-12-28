@@ -11,7 +11,7 @@ window.ARTEM = {
   mapLink: 'https://maps.app.goo.gl/3RuqJNzXAnJbV9Js8', // صفحة العيادة على الخرائط
 
   caresUrl: 'https://script.google.com/macros/s/AKfycbynCy87oyUBUgxiBMA7SZjBXvri-aJhu-jwAsXskehKrGxMOrPbSSCkyfpmFnFLT0DRDA/exec', // رابط Artem Cares، ومنه تُقرأ تعليقات قوقل
-  online: false,                 // true بعد تركيب كود حفظ الحجوزات والتوظيف وبوابة الموظفين
+  online: true,                  // حفظ الحجوزات والتوظيف وبوابة الموظفين. false يعيد الحجز إلى واتساب
 
   services: [
     { name: 'الأسنان', items: ['تنظيف الأسنان', 'تقويم الأسنان', 'التقويم الشفاف', 'علاج العصب', 'استشارة أسنان'] },
