@@ -571,10 +571,10 @@ body:not([data-p=home]) :focus-visible{outline-color:#fff}
   all('[data-handle]').forEach(function (n) { n.textContent = '@' + c.instagram });
   all('[data-phone]').forEach(function (a) { a.href = 'tel:' + c.phone });
   all('[data-map]').forEach(function (a) { a.href = c.mapLink });
-  all('[data-cares]').forEach(function (a) { if (c.caresUrl) a.href = c.caresUrl; else a.remove() });
+  all('[data-cares]').forEach(function (a) { if (c.caresUrl) a.href = 'cares/'; else a.remove() });
   /* online: false يعيد الحجز إلى واتساب، ويخفي بوابة الموظفين والتوظيف */
   var online = !!(c.online && c.caresUrl);
-  if (online) all('[data-staff]').forEach(function (a) { a.href = c.caresUrl + '?s=staff' });
+  if (online) all('[data-staff]').forEach(function (a) { a.href = 'cares/?s=staff' });
   else all('[data-staff],[href="#jobs"]').forEach(function (n) { n.remove() });
   if (!docs.length) all('[href="#doctors"]').forEach(function (n) { n.remove() });
   document.addEventListener('click', function (e) {
@@ -587,7 +587,7 @@ body:not([data-p=home]) :focus-visible{outline-color:#fff}
     clearTimeout(rest);
     if (++taps < 3) { rest = setTimeout(function () { taps = 0 }, 1000); return }
     taps = 0;
-    el('a', { href: c.caresUrl + '?s=marketing', target: '_blank', rel: 'noopener' }).click();
+    el('a', { href: 'cares/?s=marketing', target: '_blank', rel: 'noopener' }).click();
   });
 
   /* فيديو العيادة: نسخة طولية للجوال وعرضية للشاشات الواسعة، ويعاد تشغيله إذا أوقفه المتصفح */
