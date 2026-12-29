@@ -592,12 +592,17 @@ body:not([data-p=home]) :focus-visible{outline-color:#fff}
 
   /* فيديو العيادة: نسخة طولية للجوال وعرضية للشاشات الواسعة، ويعاد تشغيله إذا أوقفه المتصفح */
   var tour = $('tour'), tall = matchMedia('(max-aspect-ratio:21/20)');
-  function play() { if (calm || document.hidden || $('home').hidden) return; var x = tour.play(); if (x) x.catch(function () {}) }
+  function play() { if (calm || document.hidden || $('home').hidden) return; var x = tour.play(); if (x) x.catch(function (e) { if (e.name === 'NotAllowedError') asImage() }) }
+  /* وضع توفير الطاقة في الآيفون يمنع تشغيل الفيديو تلقائياً: نعرضه كصورة متحركة (سفاري يدعم ذلك)، وأول لمسة تشغّل الفيديو نفسه */
+  var moving = null, noImg = false;
+  function dropImage() { if (moving) { moving.remove(); moving = null } }
+  function asImage() { if (noImg || moving && moving.src === tour.src) return; dropImage(); moving = el('img', { className: 'vid', alt: '', onerror: function () { noImg = true; dropImage() }, src: tour.src }); tour.after(moving) }
+  tour.addEventListener('playing', dropImage);
   function pick() { var f = 'assets/tour-' + (tall.matches ? 'mobile' : 'desktop') + '-in'; tour.poster = f + '.jpg'; tour.src = f + '.mp4'; play() }
   pick();
   if (tall.addEventListener) tall.addEventListener('change', pick);
-  document.addEventListener('visibilitychange', play);
-  ['pointerdown', 'scroll'].forEach(function (n) { addEventListener(n, function () { if (tour.paused) play() }, { passive: true }) });
+  document.addEventListener('visibilitychange', play); addEventListener('pageshow', play);
+  ['touchend', 'click', 'keydown', 'scroll'].forEach(function (n) { addEventListener(n, function () { if (tour.paused) play() }, { passive: true }) });
 
   /* كل صفحة لها عنوانها، فيعمل زر الرجوع في الجهاز */
   var pages = all('.pg').map(function (p) { return p.id }).filter(function (id) { return (online || id !== 'jobs') && (docs.length || id !== 'doctors') }), bar = document.querySelector('.top'), menu = $('mn');

@@ -190,8 +190,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   var tour = $('tour'), wide = matchMedia('(min-width:800px)'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection || {}).saveData;
   function film() {
     var f = '../assets/tour-' + (wide.matches ? 'desktop' : 'mobile'); tour.poster = f + '.jpg';
-    if (calm) return; tour.src = f + '.mp4'; var x = tour.play(); if (x) x.catch(function () {});
+    if (calm) return; tour.src = f + '.mp4'; play();
   }
+  // وضع توفير الطاقة في الآيفون يمنع تشغيل الفيديو تلقائياً: نعرضه كصورة متحركة، وأول لمسة تشغّل الفيديو نفسه
+  var moving = null, noImg = false;
+  function play() { if (calm || document.hidden) return; var x = tour.play(); if (x) x.catch(function (e) { if (e.name === 'NotAllowedError') asImage() }) }
+  function dropImage() { if (moving) { moving.remove(); moving = null } }
+  function asImage() {
+    if (noImg || moving && moving.src === tour.src) return; dropImage();
+    moving = new Image(); moving.alt = ''; moving.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+    moving.onerror = function () { noImg = true; dropImage() }; moving.src = tour.src; tour.after(moving);
+  }
+  tour.addEventListener('playing', dropImage);
+  document.addEventListener('visibilitychange', play); addEventListener('pageshow', play);
+  ['touchend', 'click', 'keydown', 'scroll'].forEach(function (n) { addEventListener(n, function () { if (tour.paused) play() }, { passive: true }) });
   film(); if (wide.addEventListener) wide.addEventListener('change', film);
 
   // عداد تنازلي حتى منتصف ليل الاثنين القادم (توقيت الرياض) = إغلاق مشاركات السحب
