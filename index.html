@@ -414,9 +414,12 @@ body[data-p=home] .fab2{display:none}
 #bookMsg:empty{display:none}
 .hp{position:absolute!important;inset-inline-start:-9999px;width:1px!important;height:1px!important;min-height:0!important;opacity:0}
 #docs{padding-block:0 clamp(56px,6.4vw,92px)}#docs h2{margin-bottom:28px;text-align:center;font-size:clamp(28px,3vw,38px);color:var(--navy)}#docs img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:16px}
+/* أول دخول للموقع: الشعار يرتفع من أسفل الشاشة إلى المنتصف، ثم تظهر الأزرار */
+@keyframes rise{from{opacity:0;transform:translateY(52svh)}35%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.in .hero h1{animation:rise 1.9s cubic-bezier(.22,.7,.2,1) .15s both}.in .hero .go{animation:up .7s var(--e) 1.35s both}}
 </style>
 </head>
-<body data-p="home">
+<body data-p="home" class="in">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5M9DXN77" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
@@ -503,7 +506,7 @@ body[data-p=home] .fab2{display:none}
   function solid() { bar.classList.toggle('solid', document.body.dataset.p !== 'home' || scrollY > 70); bar.classList.toggle('sc', scrollY > 20) }
   function show(id, push) {
     if (pages.indexOf(id) < 0) id = 'home';
-    document.body.dataset.p = id;
+    document.body.dataset.p = id; if (id !== 'home') document.body.classList.remove('in');
     all('.pg').forEach(function (p) { p.hidden = p.id !== id });
     all('.nav a,#mn nav a').forEach(function (a) { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current') });
     if (id === 'book' && F.querySelector('.done')) buildBook();
