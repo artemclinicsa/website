@@ -598,7 +598,7 @@ body:not([data-p=home]) :focus-visible{outline-color:#fff}
   function dropImage() { if (moving) { moving.remove(); moving = null } }
   function asImage() { if (noImg || moving && moving.src === tour.src) return; dropImage(); moving = el('img', { className: 'vid', alt: '', onerror: function () { noImg = true; dropImage() }, src: tour.src }); tour.after(moving) }
   tour.addEventListener('playing', dropImage);
-  function pick() { var f = 'assets/tour-' + (tall.matches ? 'mobile' : 'desktop') + '-in'; tour.poster = f + '.jpg?v=2'; tour.src = f + '.mp4?v=2'; play() }
+  function pick() { var f = 'assets/tour-' + (tall.matches ? 'mobile' : 'desktop') + '-in'; tour.poster = f + '.jpg?v=3'; tour.src = f + '.mp4?v=3'; play() }
   pick();
   if (tall.addEventListener) tall.addEventListener('change', pick);
   document.addEventListener('visibilitychange', play); addEventListener('pageshow', play);
