@@ -440,6 +440,16 @@ body[data-p=home] .fog{display:block;position:absolute;inset:-130px 0 0;z-index:
 .fog i:nth-child(1){--b:1.5px;--s:62%;--t:100%}.fog i:nth-child(2){--b:4px;--s:42%;--t:80%}.fog i:nth-child(3){--b:9px;--s:22%;--t:60%}.fog i:nth-child(4){--b:18px;--s:4%;--t:42%}
 @media(max-width:860px){body[data-p=home]{--ft:106px}body[data-p=home] #home.hero{min-height:506px}}
 @media(max-width:359px){body[data-p=home]{--ft:174px}body[data-p=home] #home.hero{min-height:574px}}
+/* قائمة الجوال: زجاج كحلي شفاف تظهر الصفحة خلفه */
+#mn{color:#fff;background:linear-gradient(165deg,rgba(30,74,122,.76),rgba(30,74,122,.9));-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4)}
+#mn::backdrop{background:none}
+#mn nav a{border-color:rgba(255,255,255,.16)}#mn nav a:last-child{border:0}
+#mn nav .tl,#mn .cl2,#mn .pill.ic{background:rgba(255,255,255,.13);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1px 0 rgba(255,255,255,.22)}
+#mn nav a[aria-current] .tl{background:#fff;color:var(--navy);box-shadow:none}
+#mn nav a:active{opacity:.7}#mn :focus-visible{outline-color:#fff}
+@media(hover:hover) and (pointer:fine){#mn .pill.ic:hover,#mn .cl2:hover{background:rgba(255,255,255,.24)!important}}
+@media(prefers-reduced-motion:no-preference){#mn[open] nav a{animation:up .45s var(--e) both}#mn[open] nav a:nth-child(2){animation-delay:.03s}#mn[open] nav a:nth-child(3){animation-delay:.06s}#mn[open] nav a:nth-child(4){animation-delay:.09s}#mn[open] nav a:nth-child(n+5){animation-delay:.12s}}
+@media(max-height:640px){#mn nav a{min-height:56px}#mn nav{margin-top:8px}}
 </style>
 </head>
 <body data-p="home" class="in">
