@@ -429,6 +429,17 @@ body[data-p=home] .fab2{display:none}
   .in .hero .go{animation:up .8s var(--e) 1.75s both}
   .in .top,.in .fnav,.in .fnav+p{animation:fd .9s ease 1.6s both}
 }
+/* أسفل الرئيسية: الفيديو يمتد خلفه، وضباب كحلي يخف كلما ارتفع */
+.fog{display:none}
+body[data-p=home]{position:relative;--ft:118px}
+body[data-p=home] #home.hero{height:100svh;min-height:558px;padding-bottom:var(--ft)}
+body[data-p=home] .hero::after{display:none}
+body[data-p=home] footer{position:absolute;inset:auto 0 0;z-index:2;background:none}
+body[data-p=home] .fog{display:block;position:absolute;inset:-130px 0 0;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(30,74,122,.88),rgba(30,74,122,.74) 38%,rgba(30,74,122,.3) 72%,rgba(30,74,122,0))}
+.fog i{position:absolute;inset:0;-webkit-backdrop-filter:blur(var(--b));backdrop-filter:blur(var(--b));-webkit-mask:linear-gradient(to top,#000 var(--s),transparent var(--t));mask:linear-gradient(to top,#000 var(--s),transparent var(--t))}
+.fog i:nth-child(1){--b:1.5px;--s:62%;--t:100%}.fog i:nth-child(2){--b:4px;--s:42%;--t:80%}.fog i:nth-child(3){--b:9px;--s:22%;--t:60%}.fog i:nth-child(4){--b:18px;--s:4%;--t:42%}
+@media(max-width:860px){body[data-p=home]{--ft:106px}body[data-p=home] #home.hero{min-height:506px}}
+@media(max-width:359px){body[data-p=home]{--ft:174px}body[data-p=home] #home.hero{min-height:574px}}
 </style>
 </head>
 <body data-p="home" class="in">
@@ -464,7 +475,7 @@ body[data-p=home] .fab2{display:none}
   </div></form></div></section>
 <section class="pg alt" id="book" hidden><div class="bn"><div class="w"><span class="bd"><svg class="fi" aria-hidden="true"><use href="#f-calendar-check"/></svg>عيادات أرتيم</span><h2 tabindex="-1">احجز موعدك</h2><p>اختر القسم والخدمة</p></div></div><div class="w pull"><div class="fm" id="fm"></div></div></section>
 </main>
-<footer><div class="w fnav"><a data-phone><svg class="fi" aria-hidden="true"><use href="#f-phone"/></svg><span data-num dir="ltr"></span></a><a data-map target="_blank" rel="noopener"><svg class="fi" aria-hidden="true"><use href="#f-location-dot"/></svg>موقعنا</a><span data-handle dir="ltr"></span></div><p id="rights">جميع حقوق النشر محفوظة لدى شركة التميز الصحي الطبية</p></footer>
+<footer><div class="fog" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="w fnav"><a data-phone><svg class="fi" aria-hidden="true"><use href="#f-phone"/></svg><span data-num dir="ltr"></span></a><a data-map target="_blank" rel="noopener"><svg class="fi" aria-hidden="true"><use href="#f-location-dot"/></svg>موقعنا</a><span data-handle dir="ltr"></span></div><p id="rights">جميع حقوق النشر محفوظة لدى شركة التميز الصحي الطبية</p></footer>
 <div class="fab2"><a data-phone aria-label="تواصل معنا"><svg class="fi" aria-hidden="true"><use href="#f-phone"/></svg></a><a href="#book" aria-label="احجز موعدك"><svg class="fi" aria-hidden="true"><use href="#f-calendar-check"/></svg></a></div>
 
 <dialog id="mn" aria-label="القائمة الرئيسية"><div class="mt"><button class="cl2" type="button" aria-label="إغلاق"><svg class="fi" aria-hidden="true"><use href="#f-xmark"/></svg></button></div><nav><a href="#home"><span class="tl"><svg class="fi" aria-hidden="true"><use href="#f-house"/></svg></span>الرئيسية</a><a href="#services"><span class="tl"><svg class="fi" aria-hidden="true"><use href="#f-layer-group"/></svg></span>الخدمات</a><a href="contest/"><span class="tl"><svg class="fi" aria-hidden="true"><use href="#f-gift"/></svg></span>اثنين أرتيم</a><a href="#reviews"><span class="tl"><svg class="fi" aria-hidden="true"><use href="#f-quote-right"/></svg></span>عملائنا</a><a data-cares target="_blank" rel="noopener"><span class="tl"><svg class="fi" aria-hidden="true"><use href="#f-hand-holding-heart"/></svg></span>أرتيم يهتم</a><a href="#jobs"><span class="tl"><svg class="fi" aria-hidden="true"><use href="#f-briefcase"/></svg></span>التوظيف</a><a data-phone><span class="tl"><svg class="fi" aria-hidden="true"><use href="#f-phone"/></svg></span>تواصل معنا</a></nav><a class="pill big ic" data-staff target="_blank" rel="noopener"><svg class="fi" aria-hidden="true"><use href="#f-right-to-bracket"/></svg>دخول الموظفين</a></dialog>
