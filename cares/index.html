@@ -89,23 +89,23 @@ function login(){turn++;nav.hidden=true;who.textContent=MK?'عيادات أرت�
   var mail=el('input',{type:'email',required:true,autocomplete:'email',dir:'ltr'}),b=el('button',{className:'p',type:'submit'},'أرسل رمز الدخول');
   app.replaceChildren(el('form',{className:'auth',on:{submit:function(e){e.preventDefault();
     busy(b,'جارٍ الإرسال...',function(){return call('requestCode',{email:mail.value,staff:HRP}).then(function(){code(mail.value)})})}}},
-    el('h1',{},'تسجيل الدخول'),el('p',{},HRP?'اكتب إيميلك المسجّل في العيادة ويصلك رمز الدخول عليه.':MK?'اكتب إيميلك المسجّل كمراجع ويصلك رمز الدخول عليه.':'شاركنا أفكارك وصوّت لأفكار غيرك. اكتب إيميلك ويصلك رمز الدخول عليه.'),field('الإيميل',mail),el('p',{}),b))}
+    el('h1',{},'تسجيل الدخول'),el('p',{},HRP?'اكتب إيميلك المسجّل في العيادة ويصلك رمز الدخول عليه.':MK?'اكتب إيميلك المسجّل في العيادة ويصلك رمز الدخول عليه.':'شاركنا أفكارك وصوّت لأفكار غيرك. اكتب إيميلك ويصلك رمز الدخول عليه.'),field('الإيميل',mail),el('p',{}),b))}
 function code(mail){
   var c=el('input',{type:'text',required:true,inputMode:'numeric',autocomplete:'one-time-code',maxLength:6,dir:'ltr'}),b=el('button',{className:'p',type:'submit'},'دخول');
   app.replaceChildren(el('form',{className:'auth',on:{submit:function(e){e.preventDefault();
     busy(b,'جارٍ التحقق...',function(){return call('verifyCode',{email:mail,code:c.value,staff:HRP}).then(function(r){keep(r.token);start(r.me)})})}}},
     el('h1',{},'رمز الدخول'),el('p',{},'سيصلك على إيميلك رمز من 6 أرقام خلال دقيقة. تأكد من البريد غير المرغوب فيه أيضاً.'),
     field('الرمز',c),el('p',{}),b,' ',el('button',{type:'button',className:'x',on:{click:function(){say('');login()}}},'تغيير الإيميل أو طلب رمز جديد')));c.focus()}
-function start(m){me=m;if(MK&&!HRP&&!m.reviewer){call('logout').catch(function(){});keep('');me=null;login();return say('هذا القسم لإدارة التسويق فقط. ادخل بإيميل المراجع.',true)}
+function start(m){me=m;var full=m.marketing===undefined?m.reviewer:m.marketing;if(MK&&!HRP&&!(RVW?m.reviewer:full||m.bills)){call('logout').catch(function(){});keep('');me=null;login();return say('هذا الإيميل ليس له صلاحية على هذا القسم.',true)}
   if(HRP&&!m.staff){me=null;login();return say('هذا الإيميل غير مسجّل في بوابة الموظفين. تواصل مع الموارد البشرية لإضافته.',true)}
   if(m.needsProfile)return profile();
   who.textContent='أهلاً '+m.name;nav.hidden=false;nav.replaceChildren();
-  var tabs=[['board','استكشف الأفكار',function(){board(false)}],['mine','مشاركاتي',mine],['done','أفكار تحققت',function(){board(true)}],['add','شارك فكرتك',function(){form()}]];if(m.reviewer)tabs.push(['all','إدارة الأفكار',all]);if(MK)tabs=RVW?[['reviews','تعليقات قوقل',reviews]]:[['adboard','لوحة الإعلانات',adboard],['ads','نتائج الحملات',ads],['expenses','مصروفات التسويق',function(){expenses()}],['invoices','الفواتير',invoices],['intake','الحجوزات والتوظيف',intake]];
+  var tabs=[['board','استكشف الأفكار',function(){board(false)}],['mine','مشاركاتي',mine],['done','أفكار تحققت',function(){board(true)}],['add','شارك فكرتك',function(){form()}]];if(m.reviewer)tabs.push(['all','إدارة الأفكار',all]);if(MK)tabs=RVW?[['reviews','تعليقات قوقل',reviews]]:[['adboard','لوحة الإعلانات',adboard],['ads','نتائج الحملات',ads],['expenses','مصروفات التسويق',function(){expenses()}],['invoices','الفواتير',invoices],['intake','الحجوزات والتوظيف',intake]];if(MK&&!RVW&&!full)tabs=[['invoices','الفواتير',invoices]];
   var signer=m.sign!==undefined?!!m.sign:['مراجع','موارد بشرية','مدير عام'].indexOf(m.role)>=0;
   if(HRP){tabs=[['smine','طلباتي',staffMine],['snew','طلب جديد',function(){staffForm()}]];if(m.sign!==undefined)tabs.unshift(['myfile','ملف الموظف',myFile]);if(signer)tabs.push(['sin','بانتظار اعتمادي',staffInbox],['slog','السجل',staffLog]);if(m.reviewer||m.role==='موارد بشرية')tabs.push(['team','الموظفون',team]);if(m.control)tabs.push(['files','بيانات الموظفين',files])}
   tabs.forEach(function(t){nav.append(el('button',{type:'button',id:'t-'+t[0],on:{click:function(){say('');t[2]()}}},t[1]))});
   nav.append(el('button',{type:'button',className:'x',on:{click:function(){call('logout').catch(function(){});keep('');me=null;draft=null;say('');login()}}},'خروج'));
-  if(HRP)return signer?staffInbox():m.sign!==undefined?myFile():staffMine();if(MK)return RVW?reviews():adboard();if(draft)form();else m.reviewer?all():board(false);if(m.waiting)say('وصل طلبك للمراجعين. تظهر لك أفكار الموظفين بعد الاعتماد.')}
+  if(HRP)return signer?staffInbox():m.sign!==undefined?myFile():staffMine();if(MK)return RVW?reviews():full?adboard():invoices();if(draft)form();else m.reviewer?all():board(false);if(m.waiting)say('وصل طلبك للمراجعين. تظهر لك أفكار الموظفين بعد الاعتماد.')}
 function tab(id){view=id;turn++;nav.querySelectorAll('button').forEach(function(b){b.id==='t-'+id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});return turn}
 function profile(){turn++;nav.hidden=true;var n=el('input',{type:'text',required:true,maxLength:30,value:me.name||'',autocomplete:'given-name'}),d=options(me.depts,'اختر القسم'),b=el('button',{className:'p',type:'submit'},'حفظ ومتابعة');
   var kind=radios('kind','أنت',[['client','عميل'],['staff','موظف في أرتيم']],''),df=field('القسم',d);d.value=me.staff?me.dept:'';
@@ -317,7 +317,7 @@ function requestCard(q,extra){var body=el('div',{className:'in'}),box=el('detail
   body.append(el('p',{className:'lab'},'مراحل الطلب'),ol,el('p',{className:'lab'},'التفاصيل'),el.apply(null,['dl',{className:'kv'}].concat(q.fields.map(function(f){return el('div',{},el('dt',{},f[0]),el('dd',{},f[1]))}))));
   if(q.files.length)body.append(el('p',{className:'lab'},'المرفقات'),attached(q.files,'staffFile',q.id));if(q.hidden)body.append(el('p',{className:'hint'},'يوجد مرفق يظهر للموارد البشرية والمدير العام فقط.'));
   if(q.log.length){var ul=el('ul',{className:'log'});q.log.forEach(function(l){ul.append(el('li',{},el('strong',{},q.steps[l.stage]+': '+(l.ok?'اعتماد':'رفض')),l.note?el('div',{className:'txt'},l.note):null,el('div',{className:'hint'},l.by+' · '+when(l.at))))});body.append(el('p',{className:'lab'},'سجل الاعتماد'),ul)}
-  if(q.left!==undefined)body.append(el('p',{className:'hint'},'رصيد الإجازات السنوية المتبقي للموظف: '+num(q.left)+' يوم.'));if(extra)extra(body);return box}
+  if(q.left!==undefined)body.append(el('p',{className:'hint'},'رصيد الإجازات السنوية المتبقي للموظف: '+num(q.left,2)+' يوم.'));if(extra)extra(body);return box}
 function staffMine(){return load('smine','طلباتي','staffMine',function(r){app.replaceChildren(el('h1',{},'طلباتي'),el('button',{type:'button',className:'p',on:{click:function(){say('');staffForm()}}},'طلب جديد'),el('p',{}));
   if(!r.length)app.append(el('p',{className:'msg'},'لا توجد طلبات بعد.'));
   r.forEach(function(q){app.append(requestCard(q,function(b){if(!q.canCancel)return;var x=el('button',{type:'button',on:{click:function(){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='اضغط مرة أخرى لتأكيد الإلغاء';return}busy(x,'جارٍ الإلغاء...',function(){return call('staffCancel',{id:q.id}).then(function(){return staffMine().then(function(){say('تم إلغاء الطلب '+q.id+'.')})})})}}},'إلغاء الطلب');b.append(el('p',{}),x)}))})})}
@@ -352,7 +352,7 @@ function myFile(){return load('myfile','ملف الموظف','myFile',function(c
   sec('الشهادات',[],'الشهادات');sec('بيانات العقد',[['نوع العقد',c.contract],['تاريخ بداية العقد',dayText(c.start)],['تاريخ نهاية العقد',dayText(c.contractEnd)]],'العقد ورقة المباشرة');
   var past=shown('taken')?el('div',{},el('h3',{},'الإجازات السابقة')):null,off=(c.taken||[]).filter(function(q){return q.kind==='طلب إجازة'});
   if(past)if(off.length){var ul=el('ul',{className:'log'});off.forEach(function(q){ul.append(el('li',{},kv(q.fields.map(function(f){return[f[0],/^\d{4}-\d\d-\d\d$/.test(f[1])?dayText(f[1]):f[1]]}))))});past.append(ul)}else past.append(el('p',{className:'hint'},'لا توجد إجازات مسجّلة.'));
-  sec('الإجازات',[['رصيد الإجازات',!shown('leave')?'':c.left===''?'قيد التحديث':num(c.left)+' يوم']],'',past);
+  sec('الإجازات',[['رصيد الإجازات',!shown('leave')?'':c.left===''?'قيد التحديث':num(c.left,2)+' يوم']],'',past);
   ['الدورات','إفادة الموظف','الإنذارات'].forEach(function(t){sec(t,[],t)})})}
 /* بيانات الموظفين: التعديل والظهور لحسابات التحكم فقط، والخادم يتحقق منها */
 var FIELDS=[['national','الهوية'],['birth','تاريخ الميلاد'],['title','المسمى'],['dept','القسم'],['no','الرقم الوظيفي'],['phone','الجوال'],['email','الإيميل'],['hours','ساعات الدوام اليومية'],['shift','وقت الدوام'],['off','الإجازة الأسبوعية'],['licenseEnd','انتهاء ترخيص الهيئة'],['urgent','جهة الطوارئ'],
@@ -360,7 +360,7 @@ var FIELDS=[['national','الهوية'],['birth','تاريخ الميلاد'],['
 function files(){return load('files','بيانات الموظفين','files',function(r){
   var q=el('input',{type:'text'}),dp=options(r.list.map(function(c){return c.dept}).filter(function(x,i,a){return x&&a.indexOf(x)===i}),'كل الأقسام'),out=el('div'),ch={},sv=el('button',{type:'button',className:'p',on:{click:function(){
     busy(sv,'جارٍ الحفظ...',function(){return call('fileShow',{hidden:FIELDS.map(function(f){return f[0]}).filter(function(k){return!ch[k].checked})}).then(function(){say('تم حفظ الظهور.')})})}}},'حفظ الظهور');
-  function cell(c,k){return k==='leave'?(c.left===''?'':num(c.left)+' يوم'):/^(birth|licenseEnd|start|contractEnd)$/.test(k)?dayText(c[k]):c[k]}
+  function cell(c,k){return k==='leave'?(c.left===''?'':num(c.left,2)+' يوم'):/^(birth|licenseEnd|start|contractEnd)$/.test(k)?dayText(c[k]):c[k]}
   function draw(){var k=q.value.trim().toLowerCase(),l=r.list.filter(function(c){return(!dp.value||c.dept===dp.value)&&(!k||[c.name,c.full,c.title,c.no,c.email,c.phone].join(' ').toLowerCase().indexOf(k)>=0)});out.replaceChildren(el('p',{className:'hint'},'عدد الموظفين: '+l.length));
     l.forEach(function(c){var b=el('div',{className:'in'},kv(FIELDS.filter(function(f){return f[0]!=='taken'&&f[0]!=='docs'}).map(function(f){return[f[1],cell(c,f[0])]}).concat([['ملاحظات داخلية',c.note]])));
       b.append(el('p',{}),c.canEdit?el('button',{type:'button',ariaLabel:'تعديل بيانات '+(c.full||c.name),on:{click:function(){say('');edit(c)}}},'تعديل البيانات'):el('p',{className:'hint'},'ملفك يعدّله مسؤول آخر.'));
