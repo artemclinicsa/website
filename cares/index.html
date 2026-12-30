@@ -88,24 +88,24 @@ function chip(s){return el('span',{className:'chip'+(s==='قابلة للتعد�
 function login(){turn++;nav.hidden=true;who.textContent=MK?'عيادات أرتيم':'أفكار تطوّر أرتيم';
   var mail=el('input',{type:'email',required:true,autocomplete:'email',dir:'ltr'}),b=el('button',{className:'p',type:'submit'},'أرسل رمز الدخول');
   app.replaceChildren(el('form',{className:'auth',on:{submit:function(e){e.preventDefault();
-    busy(b,'جارٍ الإرسال...',function(){return call('requestCode',{email:mail.value}).then(function(){code(mail.value)})})}}},
-    el('h1',{},'تسجيل الدخول'),el('p',{},HRP?'اكتب إيميلك ويصلك رمز الدخول عليه.':MK?'اكتب إيميلك المسجّل كمراجع ويصلك رمز الدخول عليه.':'شاركنا أفكارك وصوّت لأفكار غيرك. اكتب إيميلك ويصلك رمز الدخول عليه.'),field('الإيميل',mail),el('p',{}),b))}
+    busy(b,'جارٍ الإرسال...',function(){return call('requestCode',{email:mail.value,staff:HRP}).then(function(){code(mail.value)})})}}},
+    el('h1',{},'تسجيل الدخول'),el('p',{},HRP?'اكتب إيميلك المسجّل في العيادة ويصلك رمز الدخول عليه.':MK?'اكتب إيميلك المسجّل كمراجع ويصلك رمز الدخول عليه.':'شاركنا أفكارك وصوّت لأفكار غيرك. اكتب إيميلك ويصلك رمز الدخول عليه.'),field('الإيميل',mail),el('p',{}),b))}
 function code(mail){
   var c=el('input',{type:'text',required:true,inputMode:'numeric',autocomplete:'one-time-code',maxLength:6,dir:'ltr'}),b=el('button',{className:'p',type:'submit'},'دخول');
   app.replaceChildren(el('form',{className:'auth',on:{submit:function(e){e.preventDefault();
-    busy(b,'جارٍ التحقق...',function(){return call('verifyCode',{email:mail,code:c.value}).then(function(r){keep(r.token);start(r.me)})})}}},
+    busy(b,'جارٍ التحقق...',function(){return call('verifyCode',{email:mail,code:c.value,staff:HRP}).then(function(r){keep(r.token);start(r.me)})})}}},
     el('h1',{},'رمز الدخول'),el('p',{},'سيصلك على إيميلك رمز من 6 أرقام خلال دقيقة. تأكد من البريد غير المرغوب فيه أيضاً.'),
     field('الرمز',c),el('p',{}),b,' ',el('button',{type:'button',className:'x',on:{click:function(){say('');login()}}},'تغيير الإيميل أو طلب رمز جديد')));c.focus()}
 function start(m){me=m;if(MK&&!HRP&&!m.reviewer){call('logout').catch(function(){});keep('');me=null;login();return say('هذا القسم لإدارة التسويق فقط. ادخل بإيميل المراجع.',true)}
-  if(HRP&&m.waiting){nav.hidden=true;return app.replaceChildren(el('div',{className:'auth'},el('h1',{},'طلبك قيد الاعتماد'),el('p',{},'وصل طلب انضمامك. تفتح لك البوابة بعد اعتماده.'),el('button',{type:'button',on:{click:function(){call('me').then(start).catch(function(e){say(e.message,true)})}}},'تحديث')))}
-  if(m.needsProfile||HRP&&!m.staff)return profile();
+  if(HRP&&!m.staff){me=null;login();return say('هذا الإيميل غير مسجّل في بوابة الموظفين. تواصل مع الموارد البشرية لإضافته.',true)}
+  if(m.needsProfile)return profile();
   who.textContent='أهلاً '+m.name;nav.hidden=false;nav.replaceChildren();
   var tabs=[['board','استكشف الأفكار',function(){board(false)}],['mine','مشاركاتي',mine],['done','أفكار تحققت',function(){board(true)}],['add','شارك فكرتك',function(){form()}]];if(m.reviewer)tabs.push(['all','إدارة الأفكار',all]);if(MK)tabs=RVW?[['reviews','تعليقات قوقل',reviews]]:[['adboard','لوحة الإعلانات',adboard],['ads','نتائج الحملات',ads],['expenses','مصروفات التسويق',function(){expenses()}],['invoices','الفواتير',invoices],['intake','الحجوزات والتوظيف',intake]];
   var signer=m.sign!==undefined?!!m.sign:['مراجع','موارد بشرية','مدير عام'].indexOf(m.role)>=0;
-  if(HRP){tabs=[['smine','طلباتي',staffMine],['snew','طلب جديد',function(){staffForm()}]];if(m.sign!==undefined)tabs.push(['myfile','ملفي',myFile]);if(signer)tabs.push(['sin','بانتظار اعتمادي',staffInbox],['slog','السجل',staffLog]);if(m.sign||m.seesFiles)tabs.push(['files','ملفات الموظفين',files]);if(m.reviewer||m.role==='موارد بشرية')tabs.push(['team','الموظفون',team])}
+  if(HRP){tabs=[['smine','طلباتي',staffMine],['snew','طلب جديد',function(){staffForm()}]];if(m.sign!==undefined)tabs.unshift(['myfile','ملف الموظف',myFile]);if(signer)tabs.push(['sin','بانتظار اعتمادي',staffInbox],['slog','السجل',staffLog]);if(m.sign||m.seesFiles)tabs.push(['files','ملفات الموظفين',files]);if(m.reviewer||m.role==='موارد بشرية')tabs.push(['team','الموظفون',team])}
   tabs.forEach(function(t){nav.append(el('button',{type:'button',id:'t-'+t[0],on:{click:function(){say('');t[2]()}}},t[1]))});
   nav.append(el('button',{type:'button',className:'x',on:{click:function(){call('logout').catch(function(){});keep('');me=null;draft=null;say('');login()}}},'خروج'));
-  if(HRP)return signer?staffInbox():staffMine();if(MK)return RVW?reviews():adboard();if(draft)form();else m.reviewer?all():board(false);if(m.waiting)say('وصل طلبك للمراجعين. تظهر لك أفكار الموظفين بعد الاعتماد.')}
+  if(HRP)return signer?staffInbox():m.sign!==undefined?myFile():staffMine();if(MK)return RVW?reviews():adboard();if(draft)form();else m.reviewer?all():board(false);if(m.waiting)say('وصل طلبك للمراجعين. تظهر لك أفكار الموظفين بعد الاعتماد.')}
 function tab(id){view=id;turn++;nav.querySelectorAll('button').forEach(function(b){b.id==='t-'+id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});return turn}
 function profile(){turn++;nav.hidden=true;var n=el('input',{type:'text',required:true,maxLength:30,value:me.name||'',autocomplete:'given-name'}),d=options(me.depts,'اختر القسم'),b=el('button',{className:'p',type:'submit'},'حفظ ومتابعة');
   var kind=radios('kind','أنت',[['client','عميل'],['staff','موظف في أرتيم']],''),df=field('القسم',d);d.value=me.staff?me.dept:'';
@@ -345,10 +345,11 @@ function staffLog(){return load('slog','السجل','staffAll',function(r){var k
 function dayText(s){var d=new Date(s+'T12:00:00Z');return !s||isNaN(d)?'':new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'UTC',dateStyle:'medium'}).format(d)}
 function soonText(s,label){if(!s)return'';var n=Math.round((new Date(s)-new Date(new Date().toISOString().slice(0,10)))/86400000);return n<0?label+' منتهي':n<=60?label+' ينتهي خلال '+n+' يوم':''}
 function alerts(c){return[soonText(c.contractEnd,'العقد'),soonText(c.licenseEnd,'ترخيص الهيئة')].filter(String)}
-function fileBody(c){var l=[['الاسم الكامل',c.full],['المسمى',c.title],['القسم',c.dept],['الرقم الوظيفي',c.no],['تاريخ الميلاد',dayText(c.birth)],['الجوال',c.phone],['الإيميل',c.email],['تاريخ المباشرة',dayText(c.start)],['نوع العقد',c.contract],['انتهاء العقد',dayText(c.contractEnd)],
-    ['ساعات الدوام اليومية',c.hours],['وقت الدوام',c.shift],['الإجازة الأسبوعية',c.off],['رصيد الإجازات المتبقي',c.left===''?'':num(c.left)+' يوم'],['انتهاء ترخيص الهيئة',dayText(c.licenseEnd)],['جهة الطوارئ',c.urgent],['ملاحظات',c.note]].filter(function(x){return x[1]});
+var NONE='لم يُضف بعد';
+function fileBody(c){var l=[['الاسم الكامل',c.full||c.name],['المسمى',c.title],['القسم',c.dept],['الرقم الوظيفي',c.no],['تاريخ الميلاد',dayText(c.birth)||NONE],['الجوال',c.phone],['الإيميل',c.email],['تاريخ المباشرة',dayText(c.start)],['نوع العقد',c.contract],['انتهاء العقد',dayText(c.contractEnd)],
+    ['ساعات الدوام اليومية',c.hours||NONE],['وقت الدوام',c.shift],['الإجازة الأسبوعية',c.off],['رصيد الإجازات المتبقي',c.left===''?NONE:num(c.left)+' يوم'],['انتهاء ترخيص الهيئة',dayText(c.licenseEnd)],['جهة الطوارئ',c.urgent],['ملاحظات',c.note]].filter(function(x){return x[1]});
   return el.apply(null,['dl',{className:'kv'}].concat(l.map(function(f){return el('div',{},el('dt',{},f[0]),el('dd',{},el('bdi',{},f[1])))})))}
-function myFile(){return load('myfile','ملفي','myFile',function(c){app.replaceChildren(el('h1',{},'ملفي'),el('div',{className:'card in'},fileBody(c)))})}
+function myFile(){return load('myfile','ملف الموظف','myFile',function(c){app.replaceChildren(el('h1',{},'ملف الموظف'),el('div',{className:'card in'},fileBody(c)))})}
 function files(){return load('files','ملفات الموظفين','files',function(r){
   var q=el('input',{type:'text'}),dp=options(r.map(function(c){return c.dept}).filter(function(x,i,a){return x&&a.indexOf(x)===i}),'كل الأقسام'),out=el('div');
   function draw(){var k=q.value.trim().toLowerCase(),l=r.filter(function(c){return(!dp.value||c.dept===dp.value)&&(!k||[c.name,c.full,c.title,c.no,c.email].join(' ').toLowerCase().indexOf(k)>=0)});out.replaceChildren();if(!l.length)out.append(el('p',{className:'msg'},'لا توجد نتائج.'));
