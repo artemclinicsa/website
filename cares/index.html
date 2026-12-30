@@ -343,11 +343,16 @@ function staffLog(){return load('slog','السجل','staffAll',function(r){var k
   k.addEventListener('change',draw);st.addEventListener('change',draw);app.replaceChildren(el('h1',{},'السجل'),el('div',{className:'tools'},field('نوع الطلب',k),field('الحالة',st)),out);draw()})}
 /* ملف الموظف */
 function dayText(s){var d=new Date(s+'T12:00:00Z');return !s||isNaN(d)?'':new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{timeZone:'UTC',dateStyle:'medium'}).format(d)}
-var NONE='لم يُضف بعد';
-function fileBody(c){var l=[['الاسم الكامل',c.full||c.name],['المسمى',c.title],['القسم',c.dept],['الرقم الوظيفي',c.no],['تاريخ الميلاد',dayText(c.birth)||NONE],['الجوال',c.phone],['الإيميل',c.email],['تاريخ المباشرة',dayText(c.start)],['نوع العقد',c.contract],['انتهاء العقد',dayText(c.contractEnd)],
-    ['ساعات الدوام اليومية',c.hours||NONE],['وقت الدوام',c.shift],['الإجازة الأسبوعية',c.off],['رصيد الإجازات المتبقي',c.left===''?NONE:num(c.left)+' يوم'],['انتهاء ترخيص الهيئة',dayText(c.licenseEnd)],['جهة الطوارئ',c.urgent],['ملاحظات',c.note]].filter(function(x){return x[1]});
-  return el.apply(null,['dl',{className:'kv'}].concat(l.map(function(f){return el('div',{},el('dt',{},f[0]),el('dd',{},el('bdi',{},f[1])))})))}
-function myFile(){return load('myfile','ملف الموظف','myFile',function(c){app.replaceChildren(el('h1',{},'ملف الموظف'),el('div',{className:'card in'},fileBody(c)))})}
+function kv(l){return el.apply(null,['dl',{className:'kv'}].concat(l.filter(function(x){return x[1]}).map(function(f){return el('div',{},el('dt',{},f[0]),el('dd',{},el('bdi',{},f[1])))})))}
+function myFile(){return load('myfile','ملف الموظف','myFile',function(c){app.replaceChildren(el('h1',{},'ملف الموظف'));
+  // القسم الذي لا توجد فيه بيانات لا يظهر
+  function sec(t,rows,type,more){var k=kv(rows),d=(c.docs||[]).filter(function(x){return x.type===type});if(!k.children.length&&!d.length&&!more)return;var b=el('div',{className:'card in'},el('h2',{},t));if(k.children.length)b.append(k);if(more)b.append(more);
+    d.forEach(function(x){b.append(el('p',{className:'lab'},[x.title||(type===t?'':type),dayText(x.date)].filter(String).join(' · ')));if(x.note)b.append(el('div',{className:'txt'},x.note));if(x.file)b.append(attached([{id:x.row,name:'فتح الملف'}],'myDoc',x.row))});app.append(b)}
+  sec('البيانات الأساسية',[['الاسم',c.full||c.name],['الهوية',c.national],['تاريخ الميلاد',dayText(c.birth)],['المسمى',c.title],['القسم',c.dept],['الرقم الوظيفي',c.no],['الجوال',c.phone],['الإيميل',c.email],['ساعات الدوام اليومية',c.hours],['وقت الدوام',c.shift],['الإجازة الأسبوعية',c.off],['انتهاء ترخيص الهيئة',dayText(c.licenseEnd)],['جهة الطوارئ',c.urgent]],'الهوية');
+  sec('الشهادات',[],'الشهادات');sec('العقد',[['نوع العقد',c.contract],['انتهاء العقد',dayText(c.contractEnd)]],'العقد');sec('ورقة المباشرة',[['تاريخ المباشرة',dayText(c.start)]],'ورقة المباشرة');
+  var ul=null;if((c.taken||[]).length){ul=el('ul',{className:'log'});c.taken.forEach(function(q){ul.append(el('li',{},el('strong',{},q.kind==='طلب سلفة'?'سلفة':'إجازة'),el('div',{},q.fields.map(function(f){return f[0]+': '+f[1]}).join(' · ')),el('div',{className:'hint'},el('bdi',{},q.id),' · ',when(q.date))))})}
+  sec('الإجازات والسلف',[['رصيد الإجازات المتبقي',c.left===''?'':num(c.left)+' يوم']],'',ul);
+  ['الدورات','إفادة الموظف','الإنذارات'].forEach(function(t){sec(t,[],t)})})}
 function joins(rq){return call('requests').then(function(l){rq.replaceChildren();if(l.length)rq.append(el('h2',{},'طلبات اعتماد الموظفين'));l.forEach(function(u){var row=el('div',{className:'card in'},el('p',{},u.name+' - '+u.dept+' · ',el('bdi',{},u.email)));
     [[true,'اعتماد'],[false,'رفض']].forEach(function(o){var b=el('button',{type:'button',className:o[0]?'p':'',on:{click:function(){busy(b,'جارٍ الحفظ...',function(){return call('approve',{email:u.email,ok:o[0]}).then(function(){row.remove();say(o[0]?'تم اعتماد '+u.name+'.':'تم رفض الطلب، ويبقى الدخول كعميل.')})})}}},o[1]);row.append(b,' ')});rq.append(row)})}).catch(function(){})}
 function team(){return load('team','الموظفون','team',function(r){app.replaceChildren(el('h1',{},'الموظفون'),el('button',{type:'button',className:'p',on:{click:function(){say('');edit(null)}}},'إضافة موظف'),el('p',{}));if(me.sign===''){var rq=el('div');app.append(rq);joins(rq)}
