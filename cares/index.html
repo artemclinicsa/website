@@ -356,7 +356,7 @@ function myFile(){return load('myfile','ملف الموظف','myFile',function(c
   var past=shown('taken')?el('div',{},el('h3',{},'الإجازات السابقة')):null,off=(c.taken||[]).filter(function(q){return q.kind==='طلب إجازة'});
   if(past)if(off.length){var ul=el('ul',{className:'log'});off.forEach(function(q){ul.append(el('li',{},kv(q.fields.map(function(f){return[f[0],/^\d{4}-\d\d-\d\d$/.test(f[1])?dayText(f[1]):f[1]]}))))});past.append(ul)}else past.append(el('p',{className:'hint'},'لا توجد إجازات مسجّلة.'));
   sec('الإجازات',[['الإجازة السنوية',c.yearly&&c.yearly+' يوم'],['رصيد الإجازات',!shown('leave')?'':c.left===''?'قيد التحديث':num(c.left,2)+' يوم']],'',past);
-  ['الدورات','إفادة الموظف','الإنذارات'].forEach(function(t){sec(t,[],t)})})}
+  ['إفادة الموظف','الإنذارات'].forEach(function(t){sec(t,[],t)})})}
 /* بيانات الموظفين: التعديل والظهور لحسابات التحكم فقط، والخادم يتحقق منها */
 var FIELDS=[['national','الهوية'],['nation','الجنسية'],['birth','تاريخ الميلاد'],['title','المسمى'],['dept','القسم'],['job','القسم الوظيفي'],['no','الرقم الوظيفي'],['phone','الجوال'],['email','الإيميل'],['hours','ساعات الدوام اليومية'],['shift','وقت الدوام'],['off','الإجازة الأسبوعية'],['licenseEnd','انتهاء ترخيص الهيئة'],['urgent','جهة الطوارئ'],
   ['contract','نوع العقد'],['start','تاريخ بداية العقد'],['contractEnd','تاريخ نهاية العقد'],['term','مدة العقد'],['yearly','الإجازة السنوية'],['leave','رصيد الإجازات'],['taken','الإجازات السابقة'],['docs','المستندات']];
